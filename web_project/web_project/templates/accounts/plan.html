@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+    <h2 style="color: var(--primary-color); margin-bottom: 20px;">{% trans "خطة الاشتراك الخاصة بك ⭐" %}</h2>
+
+    <div class="card" style="margin-bottom: 30px;">
+        <h3 style="margin-top: 0; border-bottom: 1px solid var(--bg-light); padding-bottom: 15px;">{% trans "الحالة الحالية" %}</h3>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+            <div>
+                <p style="font-size: 1.1rem; margin-bottom: 10px;"><strong>{% trans "نوع الخطة:" %}</strong> <span style="color: var(--secondary-color); font-weight: bold;">{{ user.plan_type }}</span></p>
+                <p style="font-size: 1.1rem; margin-bottom: 0;"><strong>{% trans "استخداماتك اليوم:" %}</strong> {{ user.daily_usage_count }} {% if user.plan_type == 'Free' %} / 5 {% endif %}</p>
+            </div>
+            {% if user.plan_type == 'Free' and user.daily_usage_count >= 5 %}
+                <span style="background: var(--accent-color); color: white; padding: 10px 20px; border-radius: 8px; font-weight: bold;">{% trans "لقد استنفدت محاولاتك اليوم" %}</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+        <!-- Free Plan -->
+        <div class="card" style="flex: 1; min-width: 300px; border-top: 5px solid #94a3b8; position: relative;">
+            {% if user.plan_type == 'Free' %}
+                <span style="position: absolute; top: -15px; {% if LANGUAGE_CODE == 'ar' %}left: 20px;{% else %}right: 20px;{% endif %} background: #94a3b8; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">{% trans "خطتك الحالية" %}</span>
+            {% endif %}
+            <h3 style="text-align: center; color: #475569;">{% trans "الخطة المجانية (Free)" %}</h3>
+            <div style="text-align: center; margin: 20px 0; font-size: 2rem; font-weight: bold; color: #475569;">$0 <span style="font-size: 1rem; color: var(--text-muted); font-weight: normal;">/ {% trans "مجاناً" %}</span></div>
+            <ul style="list-style-type: none; padding: 0; margin-bottom: 30px; line-height: 2;">
+                <li><span style="color: #10b981; {% if LANGUAGE_CODE == 'ar' %}margin-left: 10px;{% else %}margin-right: 10px;{% endif %}">✓</span> {% trans "5 استخراجات يومياً" %}</li>
+                <li><span style="color: #10b981; {% if LANGUAGE_CODE == 'ar' %}margin-left: 10px;{% else %}margin-right: 10px;{% endif %}">✓</span> {% trans "دعم الصور وملفات PDF" %}</li>
+                <li><span style="color: #ef4444; {% if LANGUAGE_CODE == 'ar' %}margin-left: 10px;{% else %}margin-right: 10px;{% endif %}">✗</span> {% trans "أولوية في المعالجة" %}</li>
+            </ul>
+            <div style="text-align: center;">
+                {% if user.plan_type == 'Free' %}
+                    <button class="btn" style="background-color: #94a3b8; width: 100%; cursor: not-allowed;" disabled>{% trans "مفعلة" %}</button>
+                {% else %}
+                    <form method="post" action="{% url 'accounts:plan' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="downgrade_to_free">
+                        <button type="submit" class="btn" style="background-color: #94a3b8; width: 100%;">{% trans "العودة للخطة المجانية" %}</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="card" style="flex: 1; min-width: 300px; border-top: 5px solid var(--secondary-color); position: relative; transform: scale(1.02); box-shadow: 0 15px 30px rgba(16, 185, 129, 0.1);">
+            {% if user.plan_type == 'Pro' %}
+                <span style="position: absolute; top: -15px; {% if LANGUAGE_CODE == 'ar' %}left: 20px;{% else %}right: 20px;{% endif %} background: var(--secondary-color); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">{% trans "خطتك الحالية" %}</span>
+            {% else %}
+                <span style="position: absolute; top: -15px; {% if LANGUAGE_CODE == 'ar' %}right: 20px;{% else %}left: 20px;{% endif %} background: var(--accent-color); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">{% trans "الأكثر طلباً" %}</span>
+            {% endif %}
+            <h3 style="text-align: center; color: var(--secondary-color);">{% trans "الخطة الاحترافية (Pro)" %}</h3>
+            <div style="text-align: center; margin: 20px 0; font-size: 2rem; font-weight: bold; color: var(--secondary-color);">$9.99 <span style="font-size: 1rem; color: var(--text-muted); font-weight: normal;">/ {% trans "شهرياً" %}</span></div>
+            <ul style="list-style-type: none; padding: 0; margin-bottom: 30px; line-height: 2;">
+                <li><span style="color: #10b981; {% if LANGUAGE_CODE == 'ar' %}margin-left: 10px;{% else %}margin-right: 10px;{% endif %}">✓</span> <strong>{% trans "استخراجات غير محدودة" %}</strong></li>
+                <li><span style="color: #10b981; {% if LANGUAGE_CODE == 'ar' %}margin-left: 10px;{% else %}margin-right: 10px;{% endif %}">✓</span> {% trans "دعم الصور وملفات PDF" %}</li>
+                <li><span style="color: #10b981; {% if LANGUAGE_CODE == 'ar' %}margin-left: 10px;{% else %}margin-right: 10px;{% endif %}">✓</span> {% trans "أولوية وسرعة قصوى في المعالجة" %}</li>
+            </ul>
+            <div style="text-align: center;">
+                {% if user.plan_type == 'Pro' %}
+                    <button class="btn btn-secondary" style="width: 100%; cursor: not-allowed;" disabled>{% trans "مفعلة" %}</button>
+                {% else %}
+                    <!-- مؤقتاً، زر يحاكي الترقية -->
+                    <form method="post" action="{% url 'accounts:plan' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="upgrade_to_pro">
+                        <button type="submit" class="btn btn-secondary" style="width: 100%; font-size: 1.1rem;" onclick="return confirm('{% trans "هذا زر تجريبي يحاكي عملية الدفع. هل تريد الترقية إلى Pro مجاناً الآن؟" %}')">{% trans "الترقية الآن 🚀" %}</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block auth_content %}
+    <div class="auth-container" style="max-width: 450px; margin-top: 50px;">
+        <h2 style="font-size: 2rem; margin-bottom: 30px; font-weight: 700; color: var(--primary-color);">{% trans "إنشاء حساب جديد ✨" %}</h2>
+
+        <!-- عرض الأخطاء العامة إن وجدت -->
+        {% if form.non_field_errors %}
+            <div style="background-color: #fee2e2; border: 1px solid #ef4444; color: #b91c1c; padding: 10px; border-radius: 8px; margin-bottom: 20px; text-align: {% if LANGUAGE_CODE == 'ar' %}right{% else %}left{% endif %};">
+                {% for error in form.non_field_errors %}
+                    <p style="margin: 0; font-size: 0.9rem;">⚠️ {{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="post" style="text-align: {% if LANGUAGE_CODE == 'ar' %}right{% else %}left{% endif %};">
+            {% csrf_token %}
+            {% for field in form %}
+                <div style="margin-bottom: 15px;">
+                    <label for="{{ field.id_for_label }}" style="font-weight: bold; color: #374151;">{{ field.label }}:</label>
+                    {{ field }}
+
+                    <!-- عرض أخطاء الحقل المحددة -->
+                    {% for error in field.errors %}
+                        <p style="color: #ef4444; font-size: 0.85rem; margin-top: 5px; font-weight: 600;">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-secondary" style="width: 100%; margin-top: 25px; font-size: 1.1rem; padding: 14px;">{% trans "تسجيل حساب" %}</button>
+        </form>
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
+            <p style="color: var(--text-muted); font-size: 1rem;">{% trans "لديك حساب بالفعل؟" %}
+                <a href="{% url 'accounts:login' %}" style="color: var(--secondary-color); font-weight: bold; text-decoration: none;">{% trans "سجل الدخول" %}</a>
+            </p>
+            <p style="margin-top: 15px;">
+                <a href="{% url 'accounts:home' %}" style="color: var(--text-muted); text-decoration: underline; font-size: 0.9rem;">{% trans "العودة للرئيسية" %}</a>
+            </p>
+        </div>
+    </div>
+{% endblock %}

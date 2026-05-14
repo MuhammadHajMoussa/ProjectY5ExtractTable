@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+    <div class="card" style="max-width: 600px; margin: 0 auto;">
+        <h2 style="text-align: center; border-bottom: 2px solid var(--bg-light); padding-bottom: 20px; margin-bottom: 30px; color: var(--primary-color);">{% trans "تحديث الملف الشخصي 👤" %}</h2>
+
+        <form method="post" enctype="multipart/form-data" style="text-align: {% if LANGUAGE_CODE == 'ar' %}right{% else %}left{% endif %};">
+            {% csrf_token %}
+
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 250px;">
+                    <label for="{{ form.username.id_for_label }}">{{ form.username.label }}:</label>
+                    {{ form.username }}
+                    {% for error in form.username.errors %}<p style="color: #ef4444; font-size: 0.85rem;">{{ error }}</p>{% endfor %}
+                </div>
+
+                <div style="flex: 1; min-width: 250px;">
+                    <label for="{{ form.email.id_for_label }}">{{ form.email.label }}:</label>
+                    {{ form.email }}
+                    {% for error in form.email.errors %}<p style="color: #ef4444; font-size: 0.85rem;">{{ error }}</p>{% endfor %}
+                </div>
+            </div>
+
+            <div style="margin-top: 25px;">
+                <label for="{{ form.profile_picture.id_for_label }}">{{ form.profile_picture.label }}:</label>
+                {{ form.profile_picture }}
+                <span class="helptext">{% trans "اختر صورة جديدة إذا كنت ترغب بتغييرها." %}</span>
+                {% for error in form.profile_picture.errors %}<p style="color: #ef4444; font-size: 0.85rem;">{{ error }}</p>{% endfor %}
+            </div>
+
+            <div style="margin-top: 40px; text-align: center;">
+                <button type="submit" class="btn" style="width: 100%; max-width: 300px; font-size: 1.1rem; padding: 12px;">{% trans "حفظ التعديلات 💾" %}</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+    <div style="margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="margin: 0; color: var(--primary-color);">{% trans "خدمة الاستخراج 📊" %}</h2>
+        <span style="background: var(--secondary-color); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; font-weight: 600;">
+            {% trans "استخداماتك اليوم:" %} {{ user.daily_usage_count }} {% if user.plan_type == 'Free' %} / 5 {% endif %}
+        </span>
+    </div>
+
+    <div class="card" style="text-align: center; padding: 50px 30px;">
+        <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 30px;">
+            {% trans "قم برفع صورة أو ملف PDF ليتم استخراج الجداول منه وتحويلها إلى ملف Excel بدقة عالية." %}
+        </p>
+
+        <form action="#" method="post" enctype="multipart/form-data" style="max-width: 500px; margin: 0 auto; text-align: {% if LANGUAGE_CODE == 'ar' %}right{% else %}left{% endif %};">
+            {% csrf_token %}
+            <div style="margin-bottom: 30px; background: var(--bg-light); border: 2px dashed #9ca3af; border-radius: 12px; padding: 30px; text-align: center; transition: border-color 0.3s;">
+                <label for="fileUpload" style="cursor: pointer; display: block; width: 100%;">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">📁</div>
+                    <span style="font-weight: 600; color: var(--primary-color); display: block; margin-bottom: 5px;">{% trans "انقر لاختيار ملف" %}</span>
+                    <span style="font-size: 0.85rem; color: var(--text-muted);">{% trans "يدعم: PNG, JPG, JPEG, PDF" %}</span>
+                </label>
+                <input type="file" id="fileUpload" name="fileUpload" accept=".png, .jpg, .jpeg, .pdf" style="display: none;">
+            </div>
+
+            <button type="submit" class="btn btn-secondary" style="width: 100%; font-size: 1.2rem; padding: 15px;">{% trans "بدء الاستخراج الآن ✨" %}</button>
+        </form>
+
+        <!-- منطقة النتيجة المخفية مبدئياً -->
+        <div style="margin-top: 40px; padding: 30px; border-top: 1px solid #e5e7eb; display: none;">
+            <h3 style="color: #10b981; margin-bottom: 15px;">{% trans "✓ اكتملت العملية بنجاح!" %}</h3>
+            <a href="#" class="btn" style="background-color: #10b981;">{% trans "⬇️ تحميل ملف الإكسل" %}</a>
+        </div>
+    </div>
+{% endblock %}

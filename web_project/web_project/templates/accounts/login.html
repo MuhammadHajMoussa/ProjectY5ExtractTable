@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block auth_content %}
+    <div class="auth-container" style="max-width: 450px; margin-top: 50px;">
+        <h2 style="font-size: 2rem; margin-bottom: 30px; font-weight: 700; color: var(--primary-color);">{% trans "تسجيل الدخول 🔑" %}</h2>
+
+        <form method="post" style="text-align: {% if LANGUAGE_CODE == 'ar' %}right{% else %}left{% endif %};">
+            {% csrf_token %}
+            {% for field in form %}
+                <div style="margin-bottom: 20px;">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}:</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <span class="helptext">{{ field.help_text }}</span>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <p style="color: #ef4444; font-size: 0.9rem; margin-top: 5px;">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn" style="width: 100%; margin-top: 20px; font-size: 1.1rem; padding: 14px;">{% trans "دخول" %}</button>
+        </form>
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
+            <p style="color: var(--text-muted); font-size: 1rem;">{% trans "ليس لديك حساب؟" %}
+                <a href="{% url 'accounts:signup' %}" style="color: var(--secondary-color); font-weight: bold; text-decoration: none;">{% trans "أنشئ حساباً الآن" %}</a>
+            </p>
+            <p style="margin-top: 15px;">
+                <a href="{% url 'accounts:home' %}" style="color: var(--text-muted); text-decoration: underline; font-size: 0.9rem;">{% trans "العودة للرئيسية" %}</a>
+            </p>
+        </div>
+    </div>
+{% endblock %}

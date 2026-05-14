@@ -1,0 +1,368 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Table Extractor | استخراج الجداول" %}</title>
+    <!-- استيراد خط عربي عصري من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #10b981;
+            --sidebar-bg: #86efac;
+            --sidebar-text: #064e3b;
+            --sidebar-hover: #4ade80;
+            --secondary-color: #059669;
+            --accent-color: #F59E0B;
+            --bg-light: #F3F4F6;
+            --text-dark: #1F2937;
+            --text-muted: #6B7280;
+            --card-bg: #FFFFFF;
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 80px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- Navbar for Unauthenticated Users --- */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 70px;
+            padding: 0 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .top-navbar .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-navbar nav { display: flex; gap: 20px; }
+
+        .top-navbar nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .top-navbar nav a:hover { color: var(--primary-color); }
+
+        /* --- Sidebar Styling --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -4px 0 15px rgba(0,0,0,0.05);
+            z-index: 10;
+            transition: width 0.3s ease, padding 0.3s ease;
+            overflow-x: hidden;
+            position: relative;
+            border-left: {% if LANGUAGE_CODE == 'ar' %}1px solid rgba(0,0,0,0.05){% else %}none{% endif %};
+            border-right: {% if LANGUAGE_CODE == 'en' %}1px solid rgba(0,0,0,0.05){% else %}none{% endif %};
+        }
+
+        .sidebar.collapsed {
+            width: var(--sidebar-collapsed-width);
+            padding: 30px 10px;
+        }
+
+        /* زر الطي */
+        .toggle-btn {
+            position: absolute;
+            top: 15px;
+            {% if LANGUAGE_CODE == 'ar' %}left: 15px;{% else %}right: 15px;{% endif %}
+            background: var(--primary-color);
+            border: none;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            cursor: pointer;
+            z-index: 20;
+            transition: background 0.3s, transform 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .toggle-btn:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(6, 78, 59, 0.1);
+            transition: opacity 0.3s, transform 0.3s;
+            margin-top: 25px;
+        }
+
+        .sidebar.collapsed .profile-section {
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+            height: 0;
+            margin: 0;
+            padding: 0;
+            border: none;
+            overflow: hidden;
+        }
+
+        .profile-section img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+            margin-bottom: 10px;
+            background-color: #e2e8f0;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .profile-section img:hover { transform: scale(1.05); }
+        .profile-section h3 { font-weight: 700; font-size: 1.1rem; color: var(--sidebar-text); white-space: nowrap; }
+        .nav-links { display: flex; flex-direction: column; flex: 1; }
+
+        .sidebar a, .logout-btn-nav {
+            color: var(--sidebar-text);
+            text-decoration: none;
+            padding: 12px 15px;
+            margin: 5px 0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            background: transparent;
+            border: none;
+            width: 100%;
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            text-align: {% if LANGUAGE_CODE == 'ar' %}right{% else %}left{% endif %};
+        }
+
+        .sidebar a span.icon, .logout-btn-nav span.icon {
+            {% if LANGUAGE_CODE == 'ar' %}margin-left: 12px;{% else %}margin-right: 12px;{% endif %}
+            font-size: 1.3rem;
+            min-width: 25px;
+            text-align: center;
+            transition: margin 0.3s ease;
+        }
+
+        .sidebar a span.text, .logout-btn-nav span.text { transition: opacity 0.3s; }
+
+        .sidebar.collapsed a span.text, .sidebar.collapsed .logout-btn-nav span.text {
+            opacity: 0;
+            width: 0;
+            display: none;
+        }
+
+        .sidebar.collapsed a, .sidebar.collapsed .logout-btn-nav { justify-content: center; padding: 12px 0; }
+
+        .sidebar.collapsed a span.icon, .sidebar.collapsed .logout-btn-nav span.icon {
+            margin-left: 0;
+            margin-right: 0;
+            font-size: 1.5rem;
+        }
+
+        .sidebar a:hover, .logout-btn-nav:hover {
+            background-color: var(--sidebar-hover);
+            transform: {% if LANGUAGE_CODE == 'ar' %}translateX(-5px){% else %}translateX(5px){% endif %};
+        }
+
+        .sidebar.collapsed a:hover, .sidebar.collapsed .logout-btn-nav:hover { transform: scale(1.1); }
+
+        .logout-container {
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid rgba(6, 78, 59, 0.1);
+        }
+
+        .logout-btn-nav { color: #dc2626; }
+        .logout-btn-nav:hover { background-color: #fecaca; color: #b91c1c; }
+
+        .main-content {
+            flex: 1;
+            padding: 40px 50px;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+
+        .messages { margin-bottom: 20px; }
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            animation: fadeIn 0.5s ease;
+        }
+        .alert-success { background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .alert-info { background-color: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+        .alert-error { background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card { background: var(--card-bg); border-radius: 16px; padding: 30px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); }
+
+        .btn {
+            padding: 12px 24px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover { background-color: var(--secondary-color); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); }
+        .btn-secondary { background-color: var(--sidebar-text); }
+        .btn-secondary:hover { background-color: #065f46; box-shadow: 0 4px 12px rgba(6, 78, 59, 0.3); }
+
+        h1, h2, h3 { color: var(--primary-color); margin-bottom: 20px; }
+
+        form { width: 100%; }
+        form p { margin-bottom: 20px; text-align: {% if LANGUAGE_CODE == 'ar' %}right{% else %}left{% endif %}; width: 100%; }
+        form label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-dark); }
+        form input[type="text"], form input[type="email"], form input[type="password"], form input[type="file"], form select, form textarea {
+            width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s; background-color: #f9fafb;
+        }
+        form input:focus, form select:focus, form textarea:focus {
+            outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); background-color: white;
+        }
+        .helptext { font-size: 0.85rem; color: var(--text-muted); display: block; margin-top: 5px; }
+
+        .auth-wrapper {
+            width: 100%; height: 100vh; padding-top: 70px; display: flex; justify-content: center; align-items: center;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); overflow-y: auto;
+        }
+
+        .auth-container {
+            width: 100%; max-width: 500px; padding: 40px; background: var(--card-bg); border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04); text-align: center; z-index: 10; margin: auto;
+        }
+
+        .auth-container.home-container { max-width: 800px; }
+
+    </style>
+</head>
+<body>
+
+    {% if user.is_authenticated %}
+        <div class="sidebar" id="mySidebar">
+            <button class="toggle-btn" onclick="toggleSidebar()" title="{% trans 'طي/توسيع القائمة' %}">☰</button>
+
+            <div class="profile-section">
+                {% if user.profile_picture %}
+                    <img src="{{ user.profile_picture.url }}" alt="{% trans 'الصورة الشخصية' %}">
+                {% else %}
+                    <img src="https://ui-avatars.com/api/?name={{ user.username }}&background=064e3b&color=fff&size=90&bold=true" alt="{% trans 'صورة افتراضية' %}">
+                {% endif %}
+                <h3>{{ user.username }}</h3>
+            </div>
+
+            <nav class="nav-links">
+                <a href="{% url 'accounts:profile' %}"><span class="icon">👤</span><span class="text">{% trans "ملفي الشخصي" %}</span></a>
+                <a href="{% url 'accounts:service' %}"><span class="icon">📊</span><span class="text">{% trans "خدمة الاستخراج" %}</span></a>
+                <a href="{% url 'accounts:plan' %}"><span class="icon">⭐</span><span class="text">{% trans "خطة الاشتراك" %} ({{ user.plan_type }})</span></a>
+                <a href="{% url 'accounts:settings' %}"><span class="icon">⚙️</span><span class="text">{% trans "الإعدادات" %}</span></a>
+                <a href="{% url 'accounts:about' %}"><span class="icon">ℹ️</span><span class="text">{% trans "من نحن" %}</span></a>
+                <a href="{% url 'accounts:contact' %}"><span class="icon">✉️</span><span class="text">{% trans "تواصل معنا" %}</span></a>
+
+                <div class="logout-container">
+                    <form action="{% url 'accounts:logout' %}" method="post" style="width: 100%;">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-btn-nav"><span class="icon">🚪</span><span class="text">{% trans "تسجيل الخروج" %}</span></button>
+                    </form>
+                </div>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </div>
+
+        <script>
+            function toggleSidebar() {
+                var sidebar = document.getElementById("mySidebar");
+                sidebar.classList.toggle("collapsed");
+                localStorage.setItem('sidebarCollapsed', sidebar.classList.contains("collapsed"));
+            }
+
+            document.addEventListener("DOMContentLoaded", function() {
+                if (localStorage.getItem('sidebarCollapsed') === 'true') {
+                    document.getElementById("mySidebar").classList.add("collapsed");
+                }
+            });
+        </script>
+
+    {% else %}
+        <header class="top-navbar">
+            <a href="{% url 'accounts:home' %}" class="logo">📊 Table Extractor</a>
+            <nav>
+                <a href="{% url 'accounts:home' %}">{% trans "الرئيسية" %}</a>
+                <a href="{% url 'accounts:login' %}">{% trans "تسجيل الدخول" %}</a>
+                <a href="{% url 'accounts:signup' %}" style="color: var(--primary-color);">{% trans "إنشاء حساب" %}</a>
+            </nav>
+        </header>
+
+        <div class="auth-wrapper">
+            {% block auth_content %}{% endblock %}
+        </div>
+    {% endif %}
+
+</body>
+</html>

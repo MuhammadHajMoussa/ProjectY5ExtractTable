@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load i18n %} <!-- تحميل وسوم الترجمة -->
+
+{% block content %}
+    <h2>{% trans "الإعدادات" %}</h2>
+    <div class="card" style="max-width: 600px;">
+        <h3>{% trans "تفضيلات اللغة" %}</h3>
+        <p>{% trans "تغيير لغة العرض للموقع." %}</p>
+
+        <!-- نموذج Django المدمج لتغيير اللغة -->
+        <form action="{% url 'set_language' %}" method="post">
+            {% csrf_token %}
+            <!-- توجيه المستخدم للرابط الحالي مع اللغة الجديدة -->
+            <input name="next" type="hidden" value="{{ request.get_full_path }}">
+
+            <select name="language" style="padding: 10px; border-radius: 5px; border: 1px solid #ccc; width: 200px; margin-bottom: 20px;">
+                {% get_current_language as LANGUAGE_CODE %}
+                {% get_available_languages as LANGUAGES %}
+                {% get_language_info_list for LANGUAGES as languages %}
+
+                {% for language in languages %}
+                    <option value="{{ language.code }}" {% if language.code == LANGUAGE_CODE %}selected{% endif %}>
+                        {{ language.name_local }}
+                    </option>
+                {% endfor %}
+            </select>
+            <br>
+            <button type="submit" class="btn">{% trans "حفظ اللغة" %}</button>
+        </form>
+    </div>
+{% endblock %}

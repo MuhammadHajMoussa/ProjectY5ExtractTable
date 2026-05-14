@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+    <h2 style="color: var(--primary-color);">{% trans "من نحن" %}</h2>
+    <div class="card">
+        <p style="line-height: 1.8; font-size: 1.1rem; margin-bottom: 15px;">
+            {% trans "مشروع استخراج الجداول هو أداة متطورة تم تطويرها لتسهيل عملية استخراج البيانات من الصور والمستندات (PDF)." %}
+            {% trans "نحن نستخدم أحدث تقنيات الرؤية الحاسوبية والتعرف الضوئي على الحروف (OCR) لضمان أعلى مستوى من الدقة." %}
+        </p>
+        <p style="line-height: 1.8; font-size: 1.1rem;">
+            {% trans "هدفنا هو توفير وقتك وجهدك المبذول في إعادة إدخال البيانات يدوياً في الأنظمة الإدارية والمحاسبية." %}
+        </p>
+    </div>
+{% endblock %}

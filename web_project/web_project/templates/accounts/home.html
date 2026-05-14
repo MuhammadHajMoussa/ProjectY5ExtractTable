@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block auth_content %}
+    <div class="auth-container home-container" style="margin-top: 60px;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 10px;">{% trans "استخرج بياناتك بذكاء وسرعة 🚀" %}</h1>
+        <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 40px;">
+            {% trans "حول الصور وملفات الـ PDF إلى جداول Excel جاهزة للتحليل بنقرة واحدة." %}
+        </p>
+
+        <div style="display: flex; gap: 30px; text-align: {% if LANGUAGE_CODE == 'ar' %}right{% else %}left{% endif %}; margin-bottom: 40px;">
+            <div style="flex: 1; background: var(--bg-light); padding: 20px; border-radius: 12px;">
+                <h3 style="color: var(--secondary-color); font-size: 1.2rem;">{% trans "✓ دقة عالية (OCR)" %}</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">{% trans "نستخدم أحدث تقنيات التعرف الضوئي لدعم اللغتين العربية والإنجليزية بامتياز." %}</p>
+            </div>
+            <div style="flex: 1; background: var(--bg-light); padding: 20px; border-radius: 12px;">
+                <h3 style="color: var(--secondary-color); font-size: 1.2rem;">{% trans "✓ الحفاظ على التنسيق" %}</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">{% trans "نقوم ببناء ملف الإكسل ليحاكي هيكل الجدول الأصلي بما في ذلك الخلايا المدموجة." %}</p>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 40px;">
+            <a href="{% url 'accounts:login' %}" class="btn" style="min-width: 180px;">{% trans "تسجيل الدخول" %}</a>
+            <a href="{% url 'accounts:signup' %}" class="btn btn-secondary" style="min-width: 180px;">{% trans "إنشاء حساب جديد" %}</a>
+        </div>
+
+        <div style="border-top: 1px solid #e5e7eb; padding-top: 20px; color: var(--text-muted); font-size: 0.9rem;">
+            <p>{% trans "لديك استفسار؟ تواصل معنا:" %}</p>
+            <div style="display: flex; justify-content: center; gap: 15px; margin-top: 10px;">
+                <span>✉️ support@tableextractor.com</span>
+                <span>📞 +123 456 7890</span>
+            </div>
+        </div>
+    </div>
+{% endblock %}

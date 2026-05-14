@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Django
+web_project/db.sqlite3
+web_project/media/
+web_project/static/
+
+# Temporary and API files
+temp_api_files/
+table_extractor/output/
+table_extractor/temp_processed_for_img2table.bmp
+*.bmp
+
+# Environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini

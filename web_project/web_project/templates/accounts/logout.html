@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block auth_content %}
+    <div class="auth-container" style="max-width: 400px;">
+        <h2 style="font-size: 2rem; margin-bottom: 20px; color: var(--primary-color);">تم تسجيل الخروج 👋</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px;">لقد تم تسجيل خروجك بنجاح من النظام.</p>
+
+        <a href="{% url 'accounts:login' %}" class="btn" style="width: 100%; display: block; margin-bottom: 15px;">تسجيل الدخول مجدداً</a>
+        <a href="{% url 'accounts:home' %}" class="btn btn-secondary" style="width: 100%; display: block;">العودة للرئيسية</a>
+    </div>
+{% endblock %}
