@@ -1,0 +1,27 @@
+{
+    "file_name": "T1.png",
+    "page": 1,
+    "tables": [
+        {
+            "bbox": [50, 100, 800, 600],
+            "structure": {
+                "rows": 10,
+                "columns": 4,
+                "merged_cells": [
+                    "R1C1:R1C4"
+                ]
+            },
+            "cells": [
+                {"row": 0, "col": 0, "content": "عنوان الجدول المدموج"},
+                {"row": 1, "col": 0, "content": "بيان"},
+                {"row": 1, "col": 1, "content": "الكمية"},
+                {"row": 1, "col": 2, "content": "السعر"},
+                {"row": 1, "col": 3, "content": "الإجمالي"},
+                {"row": 2, "col": 0, "content": "منتج أ"},
+                {"row": 2, "col": 1, "content": "5"},
+                {"row": 2, "col": 2, "content": "100"},
+                {"row": 2, "col": 3, "content": "500"}
+            ]
+        }
+    ]
+}

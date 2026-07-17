@@ -1,76 +1,64 @@
-import numpy as np
-from openpyxl.styles import PatternFill
-from openpyxl.utils.dataframe import dataframe_to_rows
+from openpyxl.styles import PatternFill, Alignment, Border, Side
+from openpyxl.worksheet.worksheet import Worksheet
+from img2table.tables.objects.table import ExtractedTable
+from img2table.tables.objects.cell import Cell
 
-def set_cell_background_color(worksheet, extracted_table, original_image):
+# --- Constants for Styling ---
+LOW_CONFIDENCE_FILL = PatternFill(start_color="FFFF00", end_color="FFFF00", fill_type="solid")
+THIN_BORDER = Border(
+    left=Side(style='thin'), 
+    right=Side(style='thin'), 
+    top=Side(style='thin'), 
+    bottom=Side(style='thin')
+)
+
+def style_and_format_sheet(ws: Worksheet, table: ExtractedTable):
     """
-    Sets the background color of each cell in the Excel worksheet to match
-    the dominant color of the corresponding cell in the original image.
+    Applies styling and formatting to the worksheet based on the extracted table data.
+    This version correctly handles the data structure from img2table.
     """
-    if original_image is None:
+    # --- 1. Flatten the cell structure from the table content ---
+    # The correct structure is Dict[int, List[Cell]].
+    all_cells: list[Cell] = []
+    if isinstance(table.content, dict):
+        for row_list in table.content.values():
+            if isinstance(row_list, list):
+                all_cells.extend(row_list)
+    else:
+        print(f"Warning: Unexpected table.content type: {type(table.content)}. Skipping formatting.")
         return
 
-    # Iterate through the rows and cells of the extracted table
-    # extracted_table.content is an OrderedDict: {row_idx: [TableCell, ...]}
-    for r_idx, row_data in enumerate(extracted_table.content.values()):
-        for c_idx, cell in enumerate(row_data):
-            if not cell:
-                continue
+    # --- 2. Process each cell to apply styles and handle merges ---
+    for cell in all_cells:
+        # Get the top-left worksheet cell for this table cell (1-based index)
+        ws_cell = ws.cell(row=cell.y1 + 1, column=cell.x1 + 1)
 
-            try:
-                # Get the bounding box of the cell from the image
-                # cell.bbox is an object with x1, y1, x2, y2
-                x1, y1, x2, y2 = cell.bbox.x1, cell.bbox.y1, cell.bbox.x2, cell.bbox.y2
+        # Apply border and alignment. For merged cells, this styles the top-left one.
+        ws_cell.border = THIN_BORDER
+        ws_cell.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
 
-                # Crop the region of the cell from the original image
-                cell_crop = original_image[y1:y2, x1:x2]
+        # --- Highlight cells with low confidence ---
+        if cell.confidence is not None and cell.confidence < 90:
+            ws_cell.fill = LOW_CONFIDENCE_FILL
+            ws_cell.comment = f"OCR Confidence: {cell.confidence:.2f}%"
 
-                if cell_crop.size > 0:
-                    # Calculate the average color of the cropped region (BGR format)
-                    avg_color_bgr = np.mean(cell_crop, axis=(0, 1))
-                    
-                    # Convert the BGR color to an RGB HEX string for openpyxl
-                    # Format: AARRGGBB (we use FF for alpha, making it opaque)
-                    color_hex = f"FF{int(avg_color_bgr[2]):02X}{int(avg_color_bgr[1]):02X}{int(avg_color_bgr[0]):02X}"
-                    
-                    # Get the corresponding cell in the Excel worksheet (1-based index)
-                    # Note: +1 because openpyxl is 1-indexed.
-                    excel_cell = worksheet.cell(row=r_idx + 1, column=c_idx + 1)
-                    
-                    # Apply the fill color
-                    excel_cell.fill = PatternFill(start_color=color_hex, end_color=color_hex, fill_type="solid")
-            except Exception as e:
-                print(f"Could not process color for cell at row {r_idx+1}, col {c_idx+1}: {e}")
-
-def create_formatted_excel(output_path, extracted_tables, original_image):
-    """
-    Creates an Excel file from extracted tables, with cell colors matching the original image.
-    """
-    from openpyxl import Workbook
-
-    # Create a new workbook
-    wb = Workbook()
-    # Remove the default sheet created
-    if "Sheet" in wb.sheetnames:
-        wb.remove(wb["Sheet"])
-
-    for idx, table in enumerate(extracted_tables):
-        # Create a new sheet for each table
-        ws = wb.create_sheet(title=f"Table_{idx + 1}")
-
-        # Convert the pandas DataFrame to rows and append to the worksheet
-        for r_idx, row in enumerate(dataframe_to_rows(table.df, index=False, header=True), 1):
-            for c_idx, value in enumerate(row, 1):
-                ws.cell(row=r_idx, column=c_idx, value=value)
-        
-        # Apply the cell coloring based on the original image
-        print(f"Applying formatting for Table {idx + 1}...")
-        set_cell_background_color(ws, table, original_image)
-
-    if not wb.sheetnames:
-        print("No tables were processed to create an Excel file.")
-        return None
-
-    # Save the workbook
-    wb.save(output_path)
-    return output_path
+        # --- Handle Merged Cells ---
+        # A cell is part of a merge if its span is greater than 0.
+        is_merged = cell.x2 > cell.x1 or cell.y2 > cell.y1
+        if is_merged:
+            start_row = cell.y1 + 1
+            start_col = cell.x1 + 1
+            end_row = cell.y2 + 1
+            end_col = cell.x2 + 1
+            
+            # Apply the merge
+            ws.merge_cells(start_row=start_row, start_column=start_col, end_row=end_row, end_column=end_col)
+            
+            # Ensure all cells within the merged area have the correct border and alignment.
+            # This is important because merging only preserves the top-left cell's style.
+            for row in ws.iter_rows(min_row=start_row, max_row=end_row, min_col=start_col, max_col=end_col):
+                for c in row:
+                    c.border = THIN_BORDER
+                    c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
+            
+            print(f"Applied merge and style for range: R{start_row}C{start_col} to R{end_row}C{end_col}")
