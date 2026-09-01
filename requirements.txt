@@ -1,0 +1,33 @@
+# --- Core AI & Table Extraction Dependencies ---
+# PyTorch (CPU version)
+torch
+# Hugging Face Transformers for model loading
+transformers
+# Required by Table Transformer model
+timm
+# Image processing and PDF handling
+opencv-python
+pypdfium2
+# OCR Engine
+easyocr
+# Excel file generation
+openpyxl
+
+# Cell-text similarity (cell accuracy metric) and Levenshtein distance (TEDS)
+rapidfuzz
+# Tree-edit-distance for TEDS structure-similarity metric
+apted
+# RTL/bidi reordering fallback for Arabic OCR text (off by default, see core/ocr.py)
+python-bidi
+
+# --- Web Framework & API Dependencies ---
+# FastAPI for the core API
+fastapi
+uvicorn[standard]
+python-multipart
+# Django for the web application
+django
+# Used by Django to communicate with the API
+requests
+# Used for Django internationalization
+polib

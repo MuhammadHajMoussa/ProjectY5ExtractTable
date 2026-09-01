@@ -1,0 +1,42 @@
+{
+    "file_name": "T3.jpeg",
+    "page": 1,
+    "notes": "Bordered/ruled table (clear black grid lines), Arabic headers and content, no merged cells. Column order follows left-to-right pixel position (matching how the pipeline indexes columns), which is the reverse of the table's right-to-left reading order.",
+    "tables": [
+        {
+            "bbox": [36, 205, 869, 781],
+            "structure": {
+                "rows": 6,
+                "columns": 5,
+                "merged_cells": []
+            },
+            "cells": [
+                {"row": 0, "col": 0, "content": "الإتمام"},
+                {"row": 0, "col": 1, "content": "الإنجاز"},
+                {"row": 0, "col": 2, "content": "الكمية"},
+                {"row": 0, "col": 3, "content": "النطاق"},
+                {"row": 0, "col": 4, "content": "اليوم"},
+                {"row": 1, "col": 1, "content": "20%"},
+                {"row": 1, "col": 2, "content": "43 قسم"},
+                {"row": 1, "col": 3, "content": "43 - 1"},
+                {"row": 1, "col": 4, "content": "1"},
+                {"row": 2, "col": 1, "content": "40%"},
+                {"row": 2, "col": 2, "content": "43 قسم"},
+                {"row": 2, "col": 3, "content": "86 - 44"},
+                {"row": 2, "col": 4, "content": "2"},
+                {"row": 3, "col": 1, "content": "60%"},
+                {"row": 3, "col": 2, "content": "43 قسم"},
+                {"row": 3, "col": 3, "content": "129 - 87"},
+                {"row": 3, "col": 4, "content": "3"},
+                {"row": 4, "col": 1, "content": "80%"},
+                {"row": 4, "col": 2, "content": "43 قسم"},
+                {"row": 4, "col": 3, "content": "172 - 130"},
+                {"row": 4, "col": 4, "content": "4"},
+                {"row": 5, "col": 1, "content": "100%"},
+                {"row": 5, "col": 2, "content": "43 قسم"},
+                {"row": 5, "col": 3, "content": "215 - 173"},
+                {"row": 5, "col": 4, "content": "5"}
+            ]
+        }
+    ]
+}

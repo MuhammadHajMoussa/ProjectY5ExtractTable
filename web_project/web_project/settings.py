@@ -9,12 +9,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-your-secret-key'
+# Set DJANGO_SECRET_KEY in the environment for any real deployment; the
+# fallback below is a dev-only placeholder and must never be used in production.
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-dev-only-do-not-use-in-production')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [h for h in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if h]
 
 # Application definition
 
@@ -130,3 +132,16 @@ AUTH_USER_MODEL = 'accounts.CustomUser'
 LOGIN_REDIRECT_URL = 'accounts:service'
 LOGOUT_REDIRECT_URL = 'accounts:home'
 LOGIN_URL = 'accounts:login'
+
+# URL for the FastAPI Core Service. Can be overridden with the FASTAPI_URL
+# environment variable (see accounts/views.py) for deployments where the two
+# services don't run on localhost.
+FASTAPI_URL = "http://127.0.0.1:8000/extract-table"
+
+# How long Django will wait for the FastAPI extraction call before giving up.
+# Multi-page PDFs run the CV/OCR pipeline once per page, so this is generous
+# on purpose - tune it down for a single-image-only deployment.
+EXTRACTION_TIMEOUT_SECONDS = 120
+
+# Reject uploads larger than this before they ever reach the FastAPI worker.
+MAX_UPLOAD_SIZE_MB = 20

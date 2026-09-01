@@ -1,12 +1,21 @@
 import os
+import sys
+from pathlib import Path
 from core.extractor import TableCoreExtractor
 
+# Sample data lives in the repo-root data/ folder regardless of the cwd this
+# script happens to be run from (it must be run with cwd=table_extractor/ for
+# the "from core.extractor import ..." line above to resolve).
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
 def main():
-    # --- أدخل مسار الملف هنا ---
-    # يمكنك وضع مسار صورة أو ملف PDF
+    # --- أدخل مسار الملف هنا، أو مرره كوسيط سطر أوامر ---
     # أمثلة: "data/T7.jpeg" أو "data/my_document.pdf"
-    input_file = "data/T1.pdf"
-    
+    if len(sys.argv) > 1:
+        input_file = sys.argv[1]
+    else:
+        input_file = str(REPO_ROOT / "data" / "T1.pdf")
+
     # تحديد اسم ملف الخرج تلقائياً
     file_name = os.path.splitext(os.path.basename(input_file))[0]
     output_excel = f"output/{file_name}_result.xlsx"

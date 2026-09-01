@@ -1,0 +1,501 @@
+{
+  "file_name": "T14.jpg",
+  "page": 1,
+  "tables": [
+    {
+      "bbox": [
+        8,
+        148,
+        360,
+        435
+      ],
+      "structure": {
+        "rows": 16,
+        "columns": 6,
+        "merged_cells": []
+      },
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "content": "Employee"
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "content": "Quarter"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "content": "Product"
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "content": "Continent"
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "content": "Country"
+        },
+        {
+          "row": 0,
+          "col": 5,
+          "content": "Sale"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "content": "David"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "content": "1"
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "content": "Maxilaku"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "content": "Asia"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "content": "China"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "content": "2000"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "content": "David"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "content": "2"
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "content": "Maxilaku"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "content": "Asia"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "content": "India"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "content": "500"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "content": "David"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "content": "3"
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "content": "Chai"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "content": "Asia"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "content": "Korea"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "content": "1200"
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "content": "David"
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "content": "4"
+        },
+        {
+          "row": 4,
+          "col": 2,
+          "content": "Maxilaku"
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "content": "Asia"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "content": "Pakistan"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "content": "1500"
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "content": "James"
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "content": "1"
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "content": "Chang"
+        },
+        {
+          "row": 5,
+          "col": 3,
+          "content": "Europe"
+        },
+        {
+          "row": 5,
+          "col": 4,
+          "content": "France"
+        },
+        {
+          "row": 5,
+          "col": 5,
+          "content": "500"
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "content": "James"
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "content": "2"
+        },
+        {
+          "row": 6,
+          "col": 2,
+          "content": "Chang"
+        },
+        {
+          "row": 6,
+          "col": 3,
+          "content": "Europe"
+        },
+        {
+          "row": 6,
+          "col": 4,
+          "content": "France"
+        },
+        {
+          "row": 6,
+          "col": 5,
+          "content": "1500"
+        },
+        {
+          "row": 7,
+          "col": 0,
+          "content": "James"
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "content": "3"
+        },
+        {
+          "row": 7,
+          "col": 2,
+          "content": "Chang"
+        },
+        {
+          "row": 7,
+          "col": 3,
+          "content": "Europe"
+        },
+        {
+          "row": 7,
+          "col": 4,
+          "content": "Germany"
+        },
+        {
+          "row": 7,
+          "col": 5,
+          "content": "800"
+        },
+        {
+          "row": 8,
+          "col": 0,
+          "content": "James"
+        },
+        {
+          "row": 8,
+          "col": 1,
+          "content": "4"
+        },
+        {
+          "row": 8,
+          "col": 2,
+          "content": "Chang"
+        },
+        {
+          "row": 8,
+          "col": 3,
+          "content": "Europe"
+        },
+        {
+          "row": 8,
+          "col": 4,
+          "content": "Italy"
+        },
+        {
+          "row": 8,
+          "col": 5,
+          "content": "900"
+        },
+        {
+          "row": 9,
+          "col": 0,
+          "content": "James"
+        },
+        {
+          "row": 9,
+          "col": 1,
+          "content": "4"
+        },
+        {
+          "row": 9,
+          "col": 2,
+          "content": "Chang"
+        },
+        {
+          "row": 9,
+          "col": 3,
+          "content": "Europe"
+        },
+        {
+          "row": 9,
+          "col": 4,
+          "content": "France"
+        },
+        {
+          "row": 9,
+          "col": 5,
+          "content": "500"
+        },
+        {
+          "row": 10,
+          "col": 0,
+          "content": "Miya"
+        },
+        {
+          "row": 10,
+          "col": 1,
+          "content": "1"
+        },
+        {
+          "row": 10,
+          "col": 2,
+          "content": "Geitost"
+        },
+        {
+          "row": 10,
+          "col": 3,
+          "content": "America"
+        },
+        {
+          "row": 10,
+          "col": 4,
+          "content": "U.S."
+        },
+        {
+          "row": 10,
+          "col": 5,
+          "content": "1600"
+        },
+        {
+          "row": 11,
+          "col": 0,
+          "content": "Miya"
+        },
+        {
+          "row": 11,
+          "col": 1,
+          "content": "1"
+        },
+        {
+          "row": 11,
+          "col": 2,
+          "content": "Chai"
+        },
+        {
+          "row": 11,
+          "col": 3,
+          "content": "America"
+        },
+        {
+          "row": 11,
+          "col": 4,
+          "content": "U.S."
+        },
+        {
+          "row": 11,
+          "col": 5,
+          "content": "600"
+        },
+        {
+          "row": 12,
+          "col": 0,
+          "content": "Miya"
+        },
+        {
+          "row": 12,
+          "col": 1,
+          "content": "2"
+        },
+        {
+          "row": 12,
+          "col": 2,
+          "content": "Geitost"
+        },
+        {
+          "row": 12,
+          "col": 3,
+          "content": "America"
+        },
+        {
+          "row": 12,
+          "col": 4,
+          "content": "Brazil"
+        },
+        {
+          "row": 12,
+          "col": 5,
+          "content": "2000"
+        },
+        {
+          "row": 13,
+          "col": 0,
+          "content": "Miya"
+        },
+        {
+          "row": 13,
+          "col": 1,
+          "content": "2"
+        },
+        {
+          "row": 13,
+          "col": 2,
+          "content": "Geitost"
+        },
+        {
+          "row": 13,
+          "col": 3,
+          "content": "America"
+        },
+        {
+          "row": 13,
+          "col": 4,
+          "content": "U.S."
+        },
+        {
+          "row": 13,
+          "col": 5,
+          "content": "900"
+        },
+        {
+          "row": 14,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 14,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 14,
+          "col": 2,
+          "content": ""
+        },
+        {
+          "row": 14,
+          "col": 3,
+          "content": ""
+        },
+        {
+          "row": 14,
+          "col": 4,
+          "content": ""
+        },
+        {
+          "row": 14,
+          "col": 5,
+          "content": ""
+        },
+        {
+          "row": 15,
+          "col": 0,
+          "content": "Total"
+        },
+        {
+          "row": 15,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 15,
+          "col": 2,
+          "content": ""
+        },
+        {
+          "row": 15,
+          "col": 3,
+          "content": ""
+        },
+        {
+          "row": 15,
+          "col": 4,
+          "content": ""
+        },
+        {
+          "row": 15,
+          "col": 5,
+          "content": ""
+        }
+      ]
+    }
+  ]
+}

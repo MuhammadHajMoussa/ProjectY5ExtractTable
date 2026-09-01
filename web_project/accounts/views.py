@@ -1,3 +1,5 @@
+import os # Import the os module
+from django.conf import settings
 from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views.generic.edit import CreateView
@@ -8,8 +10,34 @@ from django.contrib import messages
 from django.utils.translation import gettext as _
 import requests
 
-# Define the FastAPI endpoint URL
-FASTAPI_URL = "http://127.0.0.1:8000/extract-table"
+# settings.FASTAPI_URL (web_project/settings.py) takes precedence; the env var
+# and hardcoded default remain as fallbacks for deployments that don't set it.
+FASTAPI_URL = getattr(settings, "FASTAPI_URL", None) or os.environ.get(
+    "FASTAPI_URL", "http://127.0.0.1:8000/extract-table"
+)
+EXTRACTION_TIMEOUT_SECONDS = getattr(settings, "EXTRACTION_TIMEOUT_SECONDS", 120)
+MAX_UPLOAD_SIZE_BYTES = getattr(settings, "MAX_UPLOAD_SIZE_MB", 20) * 1024 * 1024
+
+# Magic-byte signatures for the file types the extraction service accepts.
+# Deliberately not using python-magic here: it needs the libmagic binary,
+# which isn't readily available on this project's Windows dev environment.
+FILE_SIGNATURES = {
+    b"%PDF": ".pdf",
+    b"\x89PNG\r\n\x1a\n": ".png",
+    b"\xff\xd8\xff": ".jpg",  # also covers .jpeg
+    b"BM": ".bmp",
+}
+
+
+def _sniff_file_type(uploaded_file) -> str | None:
+    """Returns the matched extension for the file's actual content, or None if
+    its first bytes don't match any accepted signature."""
+    header = uploaded_file.read(8)
+    uploaded_file.seek(0)
+    for signature, extension in FILE_SIGNATURES.items():
+        if header.startswith(signature):
+            return extension
+    return None
 
 def home(request):
     if request.user.is_authenticated:
@@ -28,37 +56,35 @@ class SignUpView(CreateView):
 @login_required
 def service_view(request):
     if request.method == 'POST':
-        # 1. Check User Limits
         user = request.user
         if user.plan_type == 'Free' and user.daily_usage_count >= 5:
             messages.error(request, _('لقد استنفدت محاولاتك المجانية لهذا اليوم. يرجى الترقية لخطة Pro للاستخدام غير المحدود.'))
             return redirect('accounts:service')
 
-        # 2. Check if a file was uploaded
         uploaded_file = request.FILES.get('fileUpload')
         if not uploaded_file:
             messages.error(request, _('يرجى اختيار ملف لرفعه.'))
             return redirect('accounts:service')
 
-        # 3. Validate file extension (basic validation)
+        if uploaded_file.size > MAX_UPLOAD_SIZE_BYTES:
+            messages.error(request, _('حجم الملف أكبر من الحد المسموح به.'))
+            return redirect('accounts:service')
+
         allowed_extensions = ['.png', '.jpg', '.jpeg', '.bmp', '.pdf']
         file_extension = '.' + uploaded_file.name.split('.')[-1].lower()
-        if file_extension not in allowed_extensions:
+        if file_extension not in allowed_extensions or _sniff_file_type(uploaded_file) is None:
              messages.error(request, _('نوع الملف غير مدعوم. يرجى رفع صورة أو ملف PDF.'))
              return redirect('accounts:service')
 
         try:
-            # 4. Send the file to the FastAPI Core Service
             files = {'file': (uploaded_file.name, uploaded_file.read(), uploaded_file.content_type)}
-            response = requests.post(FASTAPI_URL, files=files)
+            # Use the FASTAPI_URL variable defined at the top of the file
+            response = requests.post(FASTAPI_URL, files=files, timeout=EXTRACTION_TIMEOUT_SECONDS)
 
-            # 5. Handle the Response
             if response.status_code == 200:
-                # Update usage count on success
                 user.daily_usage_count += 1
                 user.save()
                 
-                # Return the Excel file directly to the user as a download
                 filename = f"{uploaded_file.name.split('.')[0]}_extracted.xlsx"
                 response_http = HttpResponse(
                     response.content,
@@ -67,7 +93,6 @@ def service_view(request):
                 response_http['Content-Disposition'] = f'attachment; filename="{filename}"'
                 return response_http
             else:
-                 # Attempt to extract error message from API response
                  try:
                      error_data = response.json()
                      error_detail = error_data.get('detail', _('حدث خطأ غير معروف أثناء الاستخراج.'))
@@ -78,6 +103,9 @@ def service_view(request):
 
         except requests.exceptions.ConnectionError:
              messages.error(request, _('لا يمكن الاتصال بخدمة الاستخراج. تأكد من أن الـ API يعمل.'))
+             return redirect('accounts:service')
+        except requests.exceptions.Timeout:
+             messages.error(request, _('استغرقت عملية الاستخراج وقتًا أطول من المتوقع. حاول مرة أخرى بملف أصغر.'))
              return redirect('accounts:service')
         except Exception as e:
              messages.error(request, f"{_('حدث خطأ غير متوقع:')} {str(e)}")

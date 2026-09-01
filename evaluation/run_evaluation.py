@@ -1,126 +1,127 @@
-import os
-import json
-import time
-from pathlib import Path
+"""Runs the real pipeline against every labelled ground-truth sample under
+table_extractor/data/*_ground_truth.json and reports real IoU / cell-accuracy /
+TEDS numbers.
 
-# Add the project root to the Python path to allow for absolute imports
+Replaces the previous version, which called extractor.doc_from_image(...) and
+temp_doc.extract_tables(...) - an img2table-shaped interface the current
+TableCoreExtractor class never implemented, so the old script could not
+actually run against the live pipeline.
+"""
+import json
 import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from statistics import mean, median
+
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
+from evaluation.metrics import calculate_cell_accuracy, calculate_iou, calculate_teds
 from table_extractor.core.extractor import TableCoreExtractor
-from evaluation.metrics import calculate_iou, calculate_teds, calculate_cell_accuracy
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+GROUND_TRUTH_DIR = REPO_ROOT / "table_extractor" / "data"
+IMAGE_DIR = REPO_ROOT / "data"
+RESULTS_DIR = Path(__file__).resolve().parent / "results"
+
+
+def _match_predictions_to_ground_truth(gt_tables: list[dict], predicted_regions: list) -> list[tuple[dict, object | None, float]]:
+    """Greedily pairs each ground-truth table with its best-IoU predicted region
+    (a page can have more than one table). Unmatched ground-truth tables are
+    paired with None so they still score 0 instead of being silently dropped."""
+    remaining = list(predicted_regions)
+    pairs = []
+    for gt_table in gt_tables:
+        best_region, best_iou = None, 0.0
+        for region in remaining:
+            iou = calculate_iou(gt_table["bbox"], region.bbox)
+            if iou > best_iou:
+                best_region, best_iou = region, iou
+        if best_region is not None:
+            remaining.remove(best_region)
+        pairs.append((gt_table, best_region, best_iou))
+    return pairs
+
+
+def evaluate_file(extractor: TableCoreExtractor, gt_path: Path) -> list[dict]:
+    with open(gt_path, "r", encoding="utf-8") as f:
+        gt_data = json.load(f)
+
+    image_path = IMAGE_DIR / gt_data["file_name"]
+    if not image_path.exists():
+        print(f"  [skip] image not found: {image_path}")
+        return []
+
+    start = time.time()
+    try:
+        predicted_regions = extractor.extract_from_image(str(image_path))
+    except Exception as e:
+        print(f"  [error] extraction failed for {image_path.name}: {e}")
+        return []
+    processing_time = time.time() - start
+
+    gt_tables = gt_data.get("tables", [])
+    pairs = _match_predictions_to_ground_truth(gt_tables, predicted_regions)
+
+    rows = []
+    for gt_table, region, iou in pairs:
+        grid = region.grid if region is not None else None
+        pred_cells = (
+            [{"row": c.row, "col": c.col, "text": c.text} for c in grid.anchor_cells()] if grid else []
+        )
+        cell_acc = calculate_cell_accuracy(gt_table.get("cells", []), pred_cells)
+        teds = calculate_teds(gt_table, grid)
+
+        rows.append(
+            {
+                "file": gt_data["file_name"],
+                "iou": iou,
+                "exact_match_accuracy": cell_acc["exact_match_accuracy"],
+                "mean_similarity": cell_acc["mean_similarity"],
+                "teds": teds,
+                "processing_time_sec": processing_time,
+            }
+        )
+        print(
+            f"  {gt_data['file_name']}: IoU={iou:.2%}  "
+            f"exact-match={cell_acc['exact_match_accuracy']:.2%}  "
+            f"similarity={cell_acc['mean_similarity']:.2%}  TEDS={teds:.2%}  "
+            f"({processing_time:.1f}s)"
+        )
+    return rows
+
 
 def main():
-    """
-    Main function to run a sample evaluation process.
-    This script demonstrates how the evaluation metrics would be used.
-    """
     print("--- Starting Evaluation Run ---")
+    gt_files = sorted(GROUND_TRUTH_DIR.glob("*_ground_truth.json"))
+    if not gt_files:
+        print(f"No ground-truth files found under {GROUND_TRUTH_DIR}")
+        return
 
-    # --- 1. Setup ---
-    # Initialize the extractor
+    print("Loading extractor models (this happens once)...")
     extractor = TableCoreExtractor()
-    
-    # Define paths for a test image and its ground truth
-    # We use Path for OS-independent path handling
-    base_data_path = Path("table_extractor") / "data"
-    test_image_path = str(base_data_path / "T1.png")
-    ground_truth_path = str(base_data_path / "T1_ground_truth.json")
-    output_excel_path = "evaluation_output.xlsx"
 
-    print(f"Test Image: {test_image_path}")
-    print(f"Ground Truth: {ground_truth_path}")
+    all_rows = []
+    for gt_path in gt_files:
+        print(f"\nEvaluating {gt_path.name}...")
+        all_rows.extend(evaluate_file(extractor, gt_path))
 
-    # --- 2. Run Extraction ---
-    print("\n--- Running Table Extraction ---")
-    start_time = time.time()
-    
-    # We need to get the extracted table objects, not just the Excel file
-    # For this demo, we'll re-run the core logic to get the objects
-    # In a real scenario, the extractor would be modified to return both
-    temp_doc = extractor.doc_from_image(test_image_path) # Assuming a helper method
-    if not temp_doc:
-        print("Could not process image for evaluation.")
-        return
-        
-    predicted_tables = temp_doc.extract_tables(
-        ocr=extractor.ocr,
-        implicit_rows=False,
-        borderless_tables=True,
-        min_confidence=20
-    )
-    
-    processing_time = time.time() - start_time
-    print(f"Extraction finished in {processing_time:.2f} seconds.")
-
-    if not predicted_tables:
-        print("No tables were predicted. Evaluation cannot proceed.")
+    if not all_rows:
+        print("\nNo evaluable samples produced results.")
         return
 
-    # --- 3. Load Ground Truth ---
-    print("\n--- Loading Ground Truth Data ---")
-    try:
-        with open(ground_truth_path, 'r', encoding='utf-8') as f:
-            ground_truth_data = json.load(f)
-        ground_truth_tables = ground_truth_data.get("tables", [])
-        print("Ground truth loaded successfully.")
-    except FileNotFoundError:
-        print(f"Error: Ground truth file not found at {ground_truth_path}")
-        return
-    except json.JSONDecodeError:
-        print(f"Error: Could not decode JSON from {ground_truth_path}")
-        return
+    print("\n--- Aggregate Results ---")
+    for key in ("iou", "exact_match_accuracy", "mean_similarity", "teds"):
+        values = [r[key] for r in all_rows]
+        print(f"{key}: mean={mean(values):.2%}  median={median(values):.2%}")
+    print(f"processing_time_sec: mean={mean(r['processing_time_sec'] for r in all_rows):.2f}s")
 
-    # --- 4. Calculate and Report Metrics ---
-    # We'll compare the first predicted table with the first ground truth table
-    if not ground_truth_tables:
-        print("No tables found in ground truth file.")
-        return
-        
-    predicted_table = predicted_tables[0]
-    ground_truth_table = ground_truth_tables[0]
+    RESULTS_DIR.mkdir(exist_ok=True)
+    out_path = RESULTS_DIR / f"eval_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}.json"
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(all_rows, f, ensure_ascii=False, indent=2)
+    print(f"\nDetailed results saved to {out_path}")
 
-    print("\n--- Calculating Evaluation Metrics (using placeholder functions) ---")
-    
-    # a) Processing Time
-    print(f"Processing Time: {processing_time:.2f} seconds")
-
-    # b) Table Detection (IoU)
-    # A real implementation would get bbox from predicted_table object
-    predicted_bbox = [45, 95, 805, 605] # Dummy bbox for demonstration
-    iou_score = calculate_iou(ground_truth_table['bbox'], predicted_bbox)
-    print(f"Table Detection IoU: {iou_score:.2%}")
-
-    # c) Structure Recognition (TEDS)
-    teds_score = calculate_teds(ground_truth_table, predicted_table)
-    print(f"Table Structure Similarity (TEDS): {teds_score:.2%}")
-
-    # d) Cell Content Accuracy
-    # A real implementation would extract cell text from the predicted table
-    predicted_cells = [cell.value for row in predicted_table.content.values() for cell in row if cell]
-    cell_accuracy = calculate_cell_accuracy(ground_truth_table['cells'], predicted_cells)
-    print(f"Cell Content Accuracy: {cell_accuracy:.2%}")
-
-    print("\n--- Evaluation Run Finished ---")
 
 if __name__ == "__main__":
-    # This is a helper method that should exist in the extractor for this script to work
-    # We add it here for demonstration purposes.
-    def doc_from_image(self, image_path):
-        from .perspective import fix_perspective
-        from img2table.document import Image as TableImage
-        import cv2
-        
-        processed_img_array = fix_perspective(image_path)
-        if processed_img_array is None: return None
-        
-        # In a real scenario, we would not need to save to disk
-        # but for this demo, we follow the current flow
-        temp_path = "temp_eval_img.bmp"
-        cv2.imwrite(temp_path, processed_img_array)
-        doc = TableImage(src=temp_path)
-        os.remove(temp_path)
-        return doc
-
-    TableCoreExtractor.doc_from_image = doc_from_image
     main()

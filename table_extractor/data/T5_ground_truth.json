@@ -1,0 +1,296 @@
+{
+  "file_name": "T5.jpeg",
+  "page": 1,
+  "tables": [
+    {
+      "bbox": [
+        25,
+        135,
+        875,
+        1015
+      ],
+      "structure": {
+        "rows": 11,
+        "columns": 5,
+        "merged_cells": []
+      },
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "content": "الإتمام"
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "content": "الإنجاز"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "content": "الكمية"
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "content": "النطاق"
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "content": "اليوم"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "content": "10%"
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "content": "22 قسم"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "content": "22 - 1"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "content": "1"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "content": "20%"
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "content": "22 قسم"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "content": "44 - 23"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "content": "2"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "content": "30%"
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "content": "22 قسم"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "content": "66 - 45"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "content": "3"
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "content": "40%"
+        },
+        {
+          "row": 4,
+          "col": 2,
+          "content": "22 قسم"
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "content": "88 - 67"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "content": "4"
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "content": "50%"
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "content": "22 قسم"
+        },
+        {
+          "row": 5,
+          "col": 3,
+          "content": "110 - 89"
+        },
+        {
+          "row": 5,
+          "col": 4,
+          "content": "5"
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "content": "60%"
+        },
+        {
+          "row": 6,
+          "col": 2,
+          "content": "21 قسم"
+        },
+        {
+          "row": 6,
+          "col": 3,
+          "content": "131 - 111"
+        },
+        {
+          "row": 6,
+          "col": 4,
+          "content": "6"
+        },
+        {
+          "row": 7,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "content": "70%"
+        },
+        {
+          "row": 7,
+          "col": 2,
+          "content": "21 قسم"
+        },
+        {
+          "row": 7,
+          "col": 3,
+          "content": "152 - 132"
+        },
+        {
+          "row": 7,
+          "col": 4,
+          "content": "7"
+        },
+        {
+          "row": 8,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 8,
+          "col": 1,
+          "content": "80%"
+        },
+        {
+          "row": 8,
+          "col": 2,
+          "content": "21 قسم"
+        },
+        {
+          "row": 8,
+          "col": 3,
+          "content": "173 - 153"
+        },
+        {
+          "row": 8,
+          "col": 4,
+          "content": "8"
+        },
+        {
+          "row": 9,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 9,
+          "col": 1,
+          "content": "90%"
+        },
+        {
+          "row": 9,
+          "col": 2,
+          "content": "21 قسم"
+        },
+        {
+          "row": 9,
+          "col": 3,
+          "content": "194 - 174"
+        },
+        {
+          "row": 9,
+          "col": 4,
+          "content": "9"
+        },
+        {
+          "row": 10,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 10,
+          "col": 1,
+          "content": "100%"
+        },
+        {
+          "row": 10,
+          "col": 2,
+          "content": "21 قسم"
+        },
+        {
+          "row": 10,
+          "col": 3,
+          "content": "215 - 195"
+        },
+        {
+          "row": 10,
+          "col": 4,
+          "content": "10"
+        }
+      ]
+    }
+  ]
+}

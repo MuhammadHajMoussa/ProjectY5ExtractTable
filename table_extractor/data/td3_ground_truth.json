@@ -1,0 +1,296 @@
+{
+  "file_name": "td (3).png",
+  "page": 1,
+  "tables": [
+    {
+      "bbox": [
+        15,
+        5,
+        875,
+        400
+      ],
+      "structure": {
+        "rows": 11,
+        "columns": 5,
+        "merged_cells": []
+      },
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "content": "age"
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "content": "spect-pre"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "content": "astigmatism"
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "content": "tear-prod"
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "content": "contact-lenses"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "content": "child"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "content": "myope"
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "content": "no"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "content": "reduced"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "content": "soft"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "content": "young"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "content": "myope"
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "content": "no"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "content": "normal"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "content": "soft"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "content": "young"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "content": "myope"
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "content": "reduced"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "content": "soft"
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "content": "child"
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "content": "myope"
+        },
+        {
+          "row": 4,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "content": "reduced"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "content": "hard"
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "content": "middle"
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "content": "myope"
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 5,
+          "col": 3,
+          "content": "reduced"
+        },
+        {
+          "row": 5,
+          "col": 4,
+          "content": "hard"
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "content": "middle"
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "content": "myope"
+        },
+        {
+          "row": 6,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 6,
+          "col": 3,
+          "content": "reduced"
+        },
+        {
+          "row": 6,
+          "col": 4,
+          "content": "hard"
+        },
+        {
+          "row": 7,
+          "col": 0,
+          "content": "child"
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "content": "hypermetrope"
+        },
+        {
+          "row": 7,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 7,
+          "col": 3,
+          "content": "normal"
+        },
+        {
+          "row": 7,
+          "col": 4,
+          "content": "hard"
+        },
+        {
+          "row": 8,
+          "col": 0,
+          "content": "child"
+        },
+        {
+          "row": 8,
+          "col": 1,
+          "content": "myope"
+        },
+        {
+          "row": 8,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 8,
+          "col": 3,
+          "content": "reduced"
+        },
+        {
+          "row": 8,
+          "col": 4,
+          "content": "hard"
+        },
+        {
+          "row": 9,
+          "col": 0,
+          "content": "old"
+        },
+        {
+          "row": 9,
+          "col": 1,
+          "content": "myope"
+        },
+        {
+          "row": 9,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 9,
+          "col": 3,
+          "content": "reduced"
+        },
+        {
+          "row": 9,
+          "col": 4,
+          "content": "hard"
+        },
+        {
+          "row": 10,
+          "col": 0,
+          "content": "old"
+        },
+        {
+          "row": 10,
+          "col": 1,
+          "content": "myope"
+        },
+        {
+          "row": 10,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 10,
+          "col": 3,
+          "content": "reduced"
+        },
+        {
+          "row": 10,
+          "col": 4,
+          "content": "soft"
+        }
+      ]
+    }
+  ]
+}

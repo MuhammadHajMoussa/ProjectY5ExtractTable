@@ -1,86 +1,113 @@
-# نظام استخراج الجداول - Table Extractor System
+# Table Extractor System
 
-هذا المشروع هو نظام متكامل لاستخراج الجداول من الصور وملفات PDF، وتحويلها إلى ملفات Excel منظمة. تم بناء المشروع بهندسة الخدمات المصغرة (microservices-like)، حيث تم فصل منطق المعالجة الأساسي (الـ API) عن تطبيق الويب الخاص بالمستخدم.
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Core%20Service-009688?logo=fastapi&logoColor=white)
+![Django](https://img.shields.io/badge/Django-Web%20App-092E20?logo=django&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-Table%20Transformer-EE4C2C?logo=pytorch&logoColor=white)
+
+An open-source system that extracts tables — including borderless tables and
+merged cells — from **images and PDFs** and rebuilds them as faithful **Excel**
+files, with bilingual (Arabic/English) OCR. Instead of guessing row and column
+boundaries from raw pixel positions, it uses a real structure-recognition
+model's own predictions, and instead of silently guessing uncertain text, it
+flags low-confidence cells for human review.
+
+```
+📄 image / PDF  ──▶  🔍 detect tables  ──▶  🧩 recognize structure  ──▶  🔤 OCR  ──▶  📊 Excel
+```
 
 ---
 
-## 🚀 الميزات الرئيسية
+## Contents
 
-- **استخراج ذكي للجداول:** يستخرج الجداول من الصور (PNG, JPG) وملفات PDF.
-- **تصحيح المنظور:** يقوم تلقائياً بتعديل الصور المائلة أو المستديرة لزيادة الدقة.
-- **دعم اللغتين العربية والإنجليزية:** تعرف ضوئي على الحروف (OCR) بدقة عالية للغتين.
-- **تمييز الخلايا المشكوك فيها:** يقوم تلقائياً بتلوين الخلايا التي قد تكون غير صحيحة باللون الأصفر في ملف الإكسل النهائي لتسهيل المراجعة.
-- **واجهة ويب متكاملة:** تطبيق ويب عصري وثنائي اللغة (عربي/إنجليزي) للمستخدمين للتفاعل مع الخدمة.
-- **إدارة المستخدمين والخطط:** يدعم تسجيل المستخدمين، تسجيل الدخول، وخيارين للاشتراك (مجاني و Pro) مع تتبع الاستخدام.
-
----
-
-## 🛠️ التقنيات المستخدمة
-
-- **النواة والـ API (في مجلد `table_extractor/`):**
-  - **Python 3.11+**
-  - **FastAPI:** لبناء واجهة برمجية عالية الأداء.
-  - **Uvicorn:** كخادم لتشغيل تطبيق FastAPI.
-  - **img2table و EasyOCR:** للتعرف على هياكل الجداول والنصوص.
-  - **OpenCV و pypdfium2:** لمعالجة الصور والتعامل مع ملفات PDF.
-  - **openpyxl:** لإنشاء وتنسيق ملفات الإكسل النهائية.
-
-- **تطبيق الويب (في مجلد `web_project/`):**
-  - **Django:** كإطار عمل أساسي للموقع، إدارة المستخدمين، وقاعدة البيانات.
-  - **SQLite:** كقاعدة بيانات خفيفة لبيانات المستخدمين.
-  - **HTML/CSS/JavaScript:** لتصميم الواجهة الأمامية والتفاعلية.
-  - **Requests:** للتواصل مع خدمة الـ API الأساسية.
+- [Key Features](#-key-features)
+- [How It Works](#-how-it-works)
+- [Quick Start](#-quick-start)
+- [Documentation](#-documentation)
+- [Technologies Used](#-technologies-used)
+- [Known Limitations](#️-known-limitations)
+- [Project Structure](#-project-structure)
+- [Acknowledgments](#-acknowledgments)
 
 ---
 
-## ⚙️ كيفية تشغيل النظام
+## 🚀 Key Features
 
-لتشغيل النظام بالكامل، تحتاج إلى تشغيل خادم الـ API وخادم الويب في نفس الوقت، كل منهما في طرفية (Terminal) منفصلة.
+- **Layered Table Detection:** A fast classical OpenCV line/contour pass finds ruled tables directly; a pretrained **Table Transformer detection model** (`microsoft/table-transformer-detection`) kicks in only when no confident ruled region is found, so borderless tables are still located reliably.
+- **Real Structure Recognition:** Powered by Microsoft's **Table Transformer (TATR)** structure model, run per detected table region. The system uses the model's own row/column/spanning-cell predictions to build the grid — including merged rows and columns — instead of guessing row boundaries from raw box positions.
+- **Faithful Excel Reconstruction:** Real merged cells (`ws.merge_cells`), one sheet per detected table, and low-confidence cells highlighted in yellow with a comment showing the OCR confidence score, so uncertain data is flagged for human review instead of silently guessed.
+- **Bilingual OCR:** `EasyOCR` for Arabic and English text within table cells, with per-cell confidence captured and Arabic lines reassembled in the correct right-to-left reading order.
+- **Deskew & Denoise Preprocessing:** Every page is deskewed and denoised before detection; full four-point perspective correction is available as an opt-in for photographed/heavily-skewed documents.
+- **Integrated Web App:** A bilingual (Arabic/English) Django web interface for user accounts, subscription plans (Free/Pro daily usage limits), and file upload.
+- **Real Evaluation Harness:** IoU, cell-content accuracy, and TEDS (tree-edit-distance structure similarity) computed against hand-labelled ground truth on 20+ real sample files — not placeholder numbers. See [`docs/EVALUATION.md`](docs/EVALUATION.md).
 
-### 1. تشغيل خادم الـ API (الكور)
+## 🧠 How It Works
 
-أولاً، تأكد من تثبيت جميع الاعتماديات اللازمة لبايثون:
+The system is two independent services: a **Django** web app that handles
+users, uploads, and usage limits, and a stateless **FastAPI** core service
+that does the actual extraction through a five-stage pipeline:
+
+| Stage | Module | What it does |
+|---|---|---|
+| 1. Preprocessing | `core/preprocessing.py` | Deskews (Otsu threshold + `minAreaRect`) and denoises (bilateral filter) the page. |
+| 2. Table Detection | `core/table_detection.py` | Classical morphological line detection first; falls back to the TATR detection model only when no confident ruled region is found. |
+| 3. Structure Recognition | `core/structure.py` | Runs the TATR structure model per detected region and reconstructs the grid — including merged cells — from its row/column/spanning-cell predictions. |
+| 4. OCR | `core/ocr.py` | EasyOCR per cell with confidence scores; lines are reassembled right-to-left or left-to-right per line based on script detection. |
+| 5. Excel Export | `core/excel_export.py` | Writes one sheet per table with real merged cells, RTL sheet layout for Arabic-dominant tables, and yellow highlighting + a comment on any cell below the confidence threshold. |
+
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/DATA_FLOW.md`](docs/DATA_FLOW.md) for the full breakdown.
+
+## ⚡ Quick Start
+
 ```sh
-pip install fastapi uvicorn python-multipart requests "uvicorn[standard]" img2table easyocr opencv-python pypdfium2 openpyxl
+pip install -r requirements.txt
+uvicorn table_extractor.api.main:app --reload        # core API on :8000
+cd web_project && python manage.py migrate && python manage.py runserver 8001  # web app on :8001
 ```
 
-بعد ذلك، من المجلد الرئيسي للمشروع (`ProjectY5`)، قم بتشغيل الأمر التالي:
+Full setup, environment variables, and troubleshooting: **[INSTALL.md](INSTALL.md)**.
 
-```sh
-# هذا الأمر سيقوم بتشغيل الـ API على http://127.0.0.1:8000
-uvicorn table_extractor.api.main:app --reload
+## 📚 Documentation
+
+- **[System Architecture](docs/ARCHITECTURE.md)** — the microservices-like design and the core pipeline's modules.
+- **[API Reference](docs/API_REFERENCE.md)** — the Core API's endpoints.
+- **[Data Flow](docs/DATA_FLOW.md)** — a step-by-step trace of a request through the pipeline.
+- **[Evaluation Methodology](docs/EVALUATION.md)** — how accuracy is measured, and how to reproduce the numbers.
+
+## 🛠️ Technologies Used
+
+- **Core AI & API (`table_extractor/`):** Table Transformer (TATR) detection + structure recognition via `transformers`/`PyTorch`, `EasyOCR`, `FastAPI` + `Uvicorn`, `OpenCV`, `pypdfium2`, `openpyxl`.
+- **Evaluation (`evaluation/`):** `rapidfuzz` (text similarity, Levenshtein distance), `apted` (tree-edit distance for TEDS).
+- **Web App (`web_project/`):** Django, SQLite, HTML/CSS/JavaScript.
+
+## ⚠️ Known Limitations
+
+- **Ground truth is a small hand-labelled set**, not a research-scale benchmark — enough to catch regressions, not to make strong accuracy claims.
+- **Handwritten tables and photographed/perspective-distorted documents** (e.g. phone photos of receipts or whiteboards) are explicit stretch goals, not part of the default pipeline.
+- **Very sparse borderless tables** (little to no whitespace/alignment structure to detect) can still evade both the classical and ML detection passes.
+- **Multiple small tables side-by-side in one image** are detected inconsistently — some regions are found, others missed, when several tables sit close together.
+- **OCR accuracy on styled text (colored, bold/condensed fonts) is noticeably weaker** than on plain high-contrast text, in both Arabic and English — font/color style appears to matter more than language.
+- **Non-tabular grid-like graphics** (e.g. charts, colored grid infographics) can trigger false-positive table detection, since the classical pass looks for ruled-line structure rather than table semantics.
+- **No batch/multi-file endpoint** — multi-page PDFs are handled within a single request, but multiple independent files still require separate requests.
+
+## 📁 Project Structure
+
 ```
-اترك هذه الطرفية تعمل في الخلفية.
-
-### 2. تشغيل خادم تطبيق الويب
-
-أولاً، تأكد من تثبيت جميع الاعتماديات المتعلقة بـ Django:
-```sh
-pip install django polib
+table_extractor/       Core extraction pipeline + FastAPI service
+├── api/main.py           POST /extract-table endpoint
+├── core/                  preprocessing, table_detection, structure, ocr, excel_export, extractor
+└── data/                  hand-labelled ground-truth JSON for evaluation
+web_project/            Django web application
+└── accounts/              auth, upload view, usage plans
+evaluation/             Real accuracy measurement (IoU, cell accuracy, TEDS)
+docs/                   Architecture, API reference, data flow, evaluation methodology
 ```
 
-افتح طرفية **جديدة ومنفصلة**. انتقل إلى مجلد `web_project`:
-```sh
-cd web_project
-```
+## 🙏 Acknowledgments
 
-أولاً، قم بتطبيق تحديثات قاعدة البيانات:
-```sh
-python manage.py migrate
-```
+Built on top of open research and open-source work:
 
-ثم، قم بتشغيل خادم تطوير Django على منفذ مختلف (مثلاً 8001):
-```sh
-# هذا الأمر سيقوم بتشغيل الموقع على http://127.0.0.1:8001
-python manage.py runserver 8001
-```
-اترك هذه الطرفية تعمل أيضاً.
-
-### 3. الوصول إلى الموقع
-
-الآن يمكنك فتح متصفح الويب الخاص بك والذهاب إلى:
-
-**`http://127.0.0.1:8001/`**
-
-يمكنك الآن استخدام الموقع للتسجيل، تسجيل الدخول، والبدء في استخراج الجداول!
-الموقع الذي يعمل على المنفذ 8001 سيتواصل تلقائياً مع الـ API الذي يعمل على المنفذ 8000.
+- Smock, Pesala & Abraham, [*PubTables-1M: Towards comprehensive table extraction from unstructured documents*](https://arxiv.org/abs/2110.00061), CVPR 2022 — the Table Transformer (TATR) models this project uses for detection and structure recognition.
+- Carion et al., [*End-to-End Object Detection with Transformers*](https://arxiv.org/abs/2005.12872) (DETR), ECCV 2020 — the detection architecture TATR is built on.
+- Zhong, ShafieiBavani & Jimeno Yepes, [*Image-based table recognition: data, model, and evaluation*](https://arxiv.org/abs/1911.10683), ECCV 2020 — the TEDS metric used in this project's evaluation harness.
+- [JaidedAI/EasyOCR](https://github.com/JaidedAI/EasyOCR) — the bilingual OCR engine.

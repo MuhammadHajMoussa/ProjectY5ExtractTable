@@ -1,0 +1,88 @@
+{
+  "file_name": "T12.png",
+  "page": 1,
+  "tables": [
+    {
+      "bbox": [
+        20,
+        20,
+        820,
+        300
+      ],
+      "structure": {
+        "rows": 4,
+        "columns": 4,
+        "merged_cells": [
+          "R1C1:R1C4"
+        ]
+      },
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "content": "Monthly Sales Report"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "content": "Product"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "content": "Qty"
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "content": "Price"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "content": "Total"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "content": "Widget A"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "content": "5"
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "content": "100"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "content": "500"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "content": "Widget B"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "content": "3"
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "content": "200"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "content": "600"
+        }
+      ]
+    }
+  ]
+}

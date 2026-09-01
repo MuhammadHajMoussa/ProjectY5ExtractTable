@@ -5,15 +5,30 @@ __pycache__/
 *.so
 
 # Django
+db.sqlite3
 web_project/db.sqlite3
 web_project/media/
 web_project/static/
+
+# Environment variables (copy .env.example instead)
+.env
 
 # Temporary and API files
 temp_api_files/
 table_extractor/output/
 table_extractor/temp_processed_for_img2table.bmp
 *.bmp
+evaluation/results/
+
+# Personal academic deliverables (report/slides/diagrams for the defense) -
+# not part of the system's source code.
+docs/thesis/
+
+# Editor/app lock and backup files
+~$*.docx
+~$*.pptx
+~$*.xlsx
+.$*.bkp
 
 # Environments
 venv/

@@ -1,0 +1,246 @@
+{
+  "file_name": "td (12).png",
+  "page": 1,
+  "tables": [
+    {
+      "bbox": [
+        15,
+        5,
+        875,
+        335
+      ],
+      "structure": {
+        "rows": 9,
+        "columns": 5,
+        "merged_cells": []
+      },
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "content": "field-judge"
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "content": "temperature"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "content": "windy"
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "content": "playground"
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "content": "play"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "content": "young"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "content": "high"
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "content": "excellent"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "content": "yes"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "content": "young"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "content": "high"
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "content": "no"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "content": "fair"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "content": "yes"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "content": "old"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "content": "medium"
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "content": "no"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "content": "fair"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "content": "yes"
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "content": "mid"
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "content": "low"
+        },
+        {
+          "row": 4,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "content": "excellent"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "content": "yes"
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "content": "young"
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "content": "medium"
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "content": "no"
+        },
+        {
+          "row": 5,
+          "col": 3,
+          "content": "fair"
+        },
+        {
+          "row": 5,
+          "col": 4,
+          "content": "no"
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "content": "young"
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "content": "low"
+        },
+        {
+          "row": 6,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 6,
+          "col": 3,
+          "content": "fair"
+        },
+        {
+          "row": 6,
+          "col": 4,
+          "content": "yes"
+        },
+        {
+          "row": 7,
+          "col": 0,
+          "content": "mid"
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "content": "high"
+        },
+        {
+          "row": 7,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 7,
+          "col": 3,
+          "content": "fair"
+        },
+        {
+          "row": 7,
+          "col": 4,
+          "content": "yes"
+        },
+        {
+          "row": 8,
+          "col": 0,
+          "content": "old"
+        },
+        {
+          "row": 8,
+          "col": 1,
+          "content": "low"
+        },
+        {
+          "row": 8,
+          "col": 2,
+          "content": "no"
+        },
+        {
+          "row": 8,
+          "col": 3,
+          "content": "excellent"
+        },
+        {
+          "row": 8,
+          "col": 4,
+          "content": "no"
+        }
+      ]
+    }
+  ]
+}

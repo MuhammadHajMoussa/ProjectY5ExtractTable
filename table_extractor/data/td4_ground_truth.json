@@ -1,0 +1,396 @@
+{
+  "file_name": "td (4).png",
+  "page": 1,
+  "tables": [
+    {
+      "bbox": [
+        15,
+        5,
+        725,
+        555
+      ],
+      "structure": {
+        "rows": 15,
+        "columns": 5,
+        "merged_cells": []
+      },
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "content": "age"
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "content": "income"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "content": "owns-a-house"
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "content": "owns-a-car"
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "content": "loyal"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "content": "young"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "content": "high"
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "content": "no"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "content": "fair"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "content": "no"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "content": "young"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "content": "high"
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "content": "no"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "content": "excellent"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "content": "no"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "content": "mid"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "content": "high"
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "content": "no"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "content": "fair"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "content": "yes"
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "content": "old"
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "content": "medium"
+        },
+        {
+          "row": 4,
+          "col": 2,
+          "content": "no"
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "content": "fair"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "content": "yes"
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "content": "old"
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "content": "low"
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 5,
+          "col": 3,
+          "content": "fair"
+        },
+        {
+          "row": 5,
+          "col": 4,
+          "content": "yes"
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "content": "old"
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "content": "low"
+        },
+        {
+          "row": 6,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 6,
+          "col": 3,
+          "content": "excellent"
+        },
+        {
+          "row": 6,
+          "col": 4,
+          "content": "no"
+        },
+        {
+          "row": 7,
+          "col": 0,
+          "content": "mid"
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "content": "low"
+        },
+        {
+          "row": 7,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 7,
+          "col": 3,
+          "content": "excellent"
+        },
+        {
+          "row": 7,
+          "col": 4,
+          "content": "yes"
+        },
+        {
+          "row": 8,
+          "col": 0,
+          "content": "young"
+        },
+        {
+          "row": 8,
+          "col": 1,
+          "content": "medium"
+        },
+        {
+          "row": 8,
+          "col": 2,
+          "content": "no"
+        },
+        {
+          "row": 8,
+          "col": 3,
+          "content": "fair"
+        },
+        {
+          "row": 8,
+          "col": 4,
+          "content": "no"
+        },
+        {
+          "row": 9,
+          "col": 0,
+          "content": "young"
+        },
+        {
+          "row": 9,
+          "col": 1,
+          "content": "low"
+        },
+        {
+          "row": 9,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 9,
+          "col": 3,
+          "content": "fair"
+        },
+        {
+          "row": 9,
+          "col": 4,
+          "content": "yes"
+        },
+        {
+          "row": 10,
+          "col": 0,
+          "content": "old"
+        },
+        {
+          "row": 10,
+          "col": 1,
+          "content": "medium"
+        },
+        {
+          "row": 10,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 10,
+          "col": 3,
+          "content": "fair"
+        },
+        {
+          "row": 10,
+          "col": 4,
+          "content": "yes"
+        },
+        {
+          "row": 11,
+          "col": 0,
+          "content": "young"
+        },
+        {
+          "row": 11,
+          "col": 1,
+          "content": "medium"
+        },
+        {
+          "row": 11,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 11,
+          "col": 3,
+          "content": "excellent"
+        },
+        {
+          "row": 11,
+          "col": 4,
+          "content": "yes"
+        },
+        {
+          "row": 12,
+          "col": 0,
+          "content": "mid"
+        },
+        {
+          "row": 12,
+          "col": 1,
+          "content": "medium"
+        },
+        {
+          "row": 12,
+          "col": 2,
+          "content": "no"
+        },
+        {
+          "row": 12,
+          "col": 3,
+          "content": "excellent"
+        },
+        {
+          "row": 12,
+          "col": 4,
+          "content": "yes"
+        },
+        {
+          "row": 13,
+          "col": 0,
+          "content": "mid"
+        },
+        {
+          "row": 13,
+          "col": 1,
+          "content": "high"
+        },
+        {
+          "row": 13,
+          "col": 2,
+          "content": "yes"
+        },
+        {
+          "row": 13,
+          "col": 3,
+          "content": "fair"
+        },
+        {
+          "row": 13,
+          "col": 4,
+          "content": "yes"
+        },
+        {
+          "row": 14,
+          "col": 0,
+          "content": "old"
+        },
+        {
+          "row": 14,
+          "col": 1,
+          "content": "medium"
+        },
+        {
+          "row": 14,
+          "col": 2,
+          "content": "no"
+        },
+        {
+          "row": 14,
+          "col": 3,
+          "content": "excellent"
+        },
+        {
+          "row": 14,
+          "col": 4,
+          "content": "no"
+        }
+      ]
+    }
+  ]
+}

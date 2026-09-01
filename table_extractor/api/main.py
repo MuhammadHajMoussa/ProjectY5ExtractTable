@@ -2,6 +2,7 @@ import os
 import shutil
 from pathlib import Path
 from fastapi import FastAPI, UploadFile, File, HTTPException, status, BackgroundTasks
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse
 
 # Import the core extractor from the table_extractor package
@@ -15,7 +16,7 @@ SYSTEM_DESCRIPTION = """
 Develop a smart service that receives images or PDF files containing tables and returns an Excel file that matches the original structure, ensuring:
 - Preservation of rows, columns, and merged cells.
 - Correct placement of text and numbers.
-- Inclusion of an OCR confidence report for each cell.
+- Low-confidence cells are highlighted in yellow with a cell comment showing the OCR confidence score, so they can be flagged for human review.
 
 **System Requirements:**
 - **Inputs:** Images (PNG/JPG) or scanned/digital PDFs, multi-page, potentially containing multiple tables.
@@ -116,10 +117,19 @@ async def extract_table(background_tasks: BackgroundTasks, file: UploadFile = Fi
         result_path = None
         file_extension = suffix.lower()
 
+        # The extraction pipeline is CPU-bound, synchronous code (torch/EasyOCR
+        # calls release the GIL during their heavy lifting, but plenty of the
+        # surrounding glue doesn't) - running it inline here would block this
+        # worker's event loop for the whole request, stalling every other
+        # concurrent request. run_in_threadpool hands it to a worker thread instead.
         if file_extension in ['.png', '.jpg', '.jpeg', '.bmp']:
-            result_path = extractor.process_image_file(str(temp_input_path), str(output_excel_path))
+            result_path = await run_in_threadpool(
+                extractor.process_image_file, str(temp_input_path), str(output_excel_path)
+            )
         elif file_extension == '.pdf':
-            result_path = extractor.process_pdf_file(str(temp_input_path), str(output_excel_path))
+            result_path = await run_in_threadpool(
+                extractor.process_pdf_file, str(temp_input_path), str(output_excel_path)
+            )
         
         if result_path and Path(result_path).exists():
             # Schedule the cleanup of temporary files to run after the response is sent.

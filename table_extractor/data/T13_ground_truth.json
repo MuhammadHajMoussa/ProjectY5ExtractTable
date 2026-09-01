@@ -1,0 +1,201 @@
+{
+  "file_name": "T13.png",
+  "page": 1,
+  "tables": [
+    {
+      "bbox": [
+        10,
+        10,
+        1490,
+        1160
+      ],
+      "structure": {
+        "rows": 6,
+        "columns": 6,
+        "merged_cells": []
+      },
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "content": "السيارة"
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "content": "القوة الحصانية"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "content": "استهلاك الوقود (كم/لتر)"
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "content": "السعر (تقريبي)"
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "content": "الأمان"
+        },
+        {
+          "row": 0,
+          "col": 5,
+          "content": "الراحة"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "content": "تويوتا كورولا"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "content": "139حصان"
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "content": "15كم/لتر"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "content": "متوسط"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "content": "عالي"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "content": "جيد"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "content": "هيونداي إنترا"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "content": "147حصان"
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "content": "14كم/لتر"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "content": "متوسط"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "content": "جيد"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "content": "جيد جداً"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "content": "هوندا سيفيك"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "content": "158حصان"
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "content": "13كم/لتر"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "content": "متوسط-مرتفع"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "content": "عالي"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "content": "ممتاز"
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "content": "مرسيدس C-Class"
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "content": "255حصان"
+        },
+        {
+          "row": 4,
+          "col": 2,
+          "content": "11كم/لتر"
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "content": "مرتفع"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "content": "ممتاز"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "content": "ممتاز"
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "content": "كيا سبورتاج"
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "content": "181حصان"
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "content": "12كم/لتر"
+        },
+        {
+          "row": 5,
+          "col": 3,
+          "content": "متوسط-مرتفع"
+        },
+        {
+          "row": 5,
+          "col": 4,
+          "content": "جيد"
+        },
+        {
+          "row": 5,
+          "col": 5,
+          "content": "جيد جداً"
+        }
+      ]
+    }
+  ]
+}

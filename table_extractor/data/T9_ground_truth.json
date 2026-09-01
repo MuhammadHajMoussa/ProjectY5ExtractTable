@@ -1,0 +1,53 @@
+{
+    "file_name": "T9.png",
+    "page": 1,
+    "notes": "Bordered table (orange ruling lines), Arabic-heavy multi-word content including some cells that wrap onto two lines (e.g. the merged Latin/Arabic 'C-Class' car name), no merged cells. Column order follows left-to-right pixel position.",
+    "tables": [
+        {
+            "bbox": [21, 15, 1042, 731],
+            "structure": {
+                "rows": 6,
+                "columns": 6,
+                "merged_cells": []
+            },
+            "cells": [
+                {"row": 0, "col": 0, "content": "السيارة"},
+                {"row": 0, "col": 1, "content": "القوة الحصانية"},
+                {"row": 0, "col": 2, "content": "استهلاك الوقود (كم/لتر)"},
+                {"row": 0, "col": 3, "content": "السعر (تقريبي)"},
+                {"row": 0, "col": 4, "content": "الأمان"},
+                {"row": 0, "col": 5, "content": "الراحة"},
+                {"row": 1, "col": 0, "content": "تويوتا كورولا"},
+                {"row": 1, "col": 1, "content": "139 حصان"},
+                {"row": 1, "col": 2, "content": "15 كم/لتر"},
+                {"row": 1, "col": 3, "content": "متوسط"},
+                {"row": 1, "col": 4, "content": "عالي"},
+                {"row": 1, "col": 5, "content": "جيد"},
+                {"row": 2, "col": 0, "content": "هيونداي إلنترا"},
+                {"row": 2, "col": 1, "content": "147 حصان"},
+                {"row": 2, "col": 2, "content": "14 كم/لتر"},
+                {"row": 2, "col": 3, "content": "متوسط"},
+                {"row": 2, "col": 4, "content": "جيد"},
+                {"row": 2, "col": 5, "content": "جيد جداً"},
+                {"row": 3, "col": 0, "content": "هوندا سيفيك"},
+                {"row": 3, "col": 1, "content": "158 حصان"},
+                {"row": 3, "col": 2, "content": "13 كم/لتر"},
+                {"row": 3, "col": 3, "content": "متوسط-مرتفع"},
+                {"row": 3, "col": 4, "content": "عالي"},
+                {"row": 3, "col": 5, "content": "ممتاز"},
+                {"row": 4, "col": 0, "content": "مرسيدس C-Class"},
+                {"row": 4, "col": 1, "content": "255 حصان"},
+                {"row": 4, "col": 2, "content": "11 كم/لتر"},
+                {"row": 4, "col": 3, "content": "مرتفع"},
+                {"row": 4, "col": 4, "content": "ممتاز"},
+                {"row": 4, "col": 5, "content": "ممتاز"},
+                {"row": 5, "col": 0, "content": "كيا سبورتاج"},
+                {"row": 5, "col": 1, "content": "181 حصان"},
+                {"row": 5, "col": 2, "content": "12 كم/لتر"},
+                {"row": 5, "col": 3, "content": "متوسط-مرتفع"},
+                {"row": 5, "col": 4, "content": "جيد"},
+                {"row": 5, "col": 5, "content": "جيد جداً"}
+            ]
+        }
+    ]
+}

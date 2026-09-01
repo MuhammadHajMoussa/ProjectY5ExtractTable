@@ -1,0 +1,474 @@
+{
+  "file_name": "td (9).png",
+  "page": 1,
+  "tables": [
+    {
+      "bbox": [
+        10,
+        15,
+        190,
+        395
+      ],
+      "structure": {
+        "rows": 10,
+        "columns": 2,
+        "merged_cells": [
+          "R1C1:R1C2"
+        ]
+      },
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "content": "price"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "content": "high"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "content": "low"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "content": "yes"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "content": "no"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "content": "yes"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "content": "no"
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "content": "yes"
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "content": "yes"
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "content": "no"
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 7,
+          "col": 0,
+          "content": "no"
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 8,
+          "col": 0,
+          "content": "no"
+        },
+        {
+          "row": 8,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 9,
+          "col": 0,
+          "content": "no"
+        },
+        {
+          "row": 9,
+          "col": 1,
+          "content": ""
+        }
+      ]
+    },
+    {
+      "bbox": [
+        200,
+        15,
+        405,
+        395
+      ],
+      "structure": {
+        "rows": 10,
+        "columns": 2,
+        "merged_cells": [
+          "R1C1:R1C2"
+        ]
+      },
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "content": "usage"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "content": "daily"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "content": "seasonal"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "content": "yes"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "content": "yes"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "content": "yes"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "content": "no"
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "content": "yes"
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "content": "no"
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "content": "no"
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 7,
+          "col": 0,
+          "content": "no"
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 8,
+          "col": 0,
+          "content": "no"
+        },
+        {
+          "row": 8,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 9,
+          "col": 0,
+          "content": "no"
+        },
+        {
+          "row": 9,
+          "col": 1,
+          "content": ""
+        }
+      ]
+    },
+    {
+      "bbox": [
+        415,
+        15,
+        800,
+        360
+      ],
+      "structure": {
+        "rows": 7,
+        "columns": 4,
+        "merged_cells": [
+          "R1C1:R1C4"
+        ]
+      },
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "content": "quality"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "content": "low"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "content": "medium"
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "content": "high"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "content": "very-high"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "content": "yes"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "content": "yes"
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "content": "no"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "content": "yes"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "content": "yes"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "content": "no"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "content": "no"
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "content": "no"
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 4,
+          "col": 2,
+          "content": ""
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "content": ""
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "content": "no"
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "content": ""
+        },
+        {
+          "row": 5,
+          "col": 3,
+          "content": ""
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "content": "no"
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 6,
+          "col": 2,
+          "content": ""
+        },
+        {
+          "row": 6,
+          "col": 3,
+          "content": ""
+        }
+      ]
+    },
+    {
+      "bbox": [
+        810,
+        15,
+        1060,
+        395
+      ],
+      "structure": {
+        "rows": 9,
+        "columns": 2,
+        "merged_cells": [
+          "R1C1:R1C2"
+        ]
+      },
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "content": "brand"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "content": "good"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "content": "excellent"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "content": "yes"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "content": "yes"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "content": "yes"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "content": "no"
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "content": "yes"
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "content": "no"
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "content": "no"
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "content": "no"
+        },
+        {
+          "row": 7,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "content": "no"
+        },
+        {
+          "row": 8,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 8,
+          "col": 1,
+          "content": "no"
+        }
+      ]
+    }
+  ]
+}

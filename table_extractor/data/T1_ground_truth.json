@@ -1,26 +1,40 @@
 {
     "file_name": "T1.png",
     "page": 1,
+    "notes": "Borderless/lightly-styled table: alternating row-fill instead of ruled lines, no merged cells. Corrected to match the actual T1.png content (the previous version of this file described an unrelated invoice-style table that didn't correspond to any real sample image).",
     "tables": [
         {
-            "bbox": [50, 100, 800, 600],
+            "bbox": [0, 0, 330, 300],
             "structure": {
-                "rows": 10,
-                "columns": 4,
-                "merged_cells": [
-                    "R1C1:R1C4"
-                ]
+                "rows": 8,
+                "columns": 3,
+                "merged_cells": []
             },
             "cells": [
-                {"row": 0, "col": 0, "content": "عنوان الجدول المدموج"},
-                {"row": 1, "col": 0, "content": "بيان"},
-                {"row": 1, "col": 1, "content": "الكمية"},
-                {"row": 1, "col": 2, "content": "السعر"},
-                {"row": 1, "col": 3, "content": "الإجمالي"},
-                {"row": 2, "col": 0, "content": "منتج أ"},
-                {"row": 2, "col": 1, "content": "5"},
-                {"row": 2, "col": 2, "content": "100"},
-                {"row": 2, "col": 3, "content": "500"}
+                {"row": 0, "col": 0, "content": "Column1"},
+                {"row": 0, "col": 1, "content": "Column2"},
+                {"row": 0, "col": 2, "content": "Column3"},
+                {"row": 1, "col": 0, "content": "175"},
+                {"row": 1, "col": 1, "content": "23"},
+                {"row": 1, "col": 2, "content": "أحمد"},
+                {"row": 2, "col": 0, "content": "125"},
+                {"row": 2, "col": 1, "content": "12"},
+                {"row": 2, "col": 2, "content": "يوسف"},
+                {"row": 3, "col": 0, "content": "115"},
+                {"row": 3, "col": 1, "content": "8"},
+                {"row": 3, "col": 2, "content": "عزو"},
+                {"row": 4, "col": 0, "content": "110"},
+                {"row": 4, "col": 1, "content": "7"},
+                {"row": 4, "col": 2, "content": "عبدو"},
+                {"row": 5, "col": 0, "content": "177"},
+                {"row": 5, "col": 1, "content": "17"},
+                {"row": 5, "col": 2, "content": "نور"},
+                {"row": 6, "col": 0, "content": "160"},
+                {"row": 6, "col": 1, "content": "35"},
+                {"row": 6, "col": 2, "content": "رغد"},
+                {"row": 7, "col": 0, "content": "170"},
+                {"row": 7, "col": 1, "content": "20"},
+                {"row": 7, "col": 2, "content": "حسن"}
             ]
         }
     ]

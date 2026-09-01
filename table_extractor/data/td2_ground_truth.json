@@ -1,0 +1,464 @@
+{
+  "file_name": "td (2).png",
+  "page": 1,
+  "tables": [
+    {
+      "bbox": [
+        5,
+        15,
+        355,
+        260
+      ],
+      "structure": {
+        "rows": 6,
+        "columns": 4,
+        "merged_cells": [
+          "R1C1:R1C4"
+        ]
+      },
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "content": "age"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "content": "child"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "content": "young"
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "content": "middle"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "content": "old"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "content": "soft"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "content": "soft"
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "content": "hard"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "content": "hard"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "content": "hard"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "content": "soft"
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "content": "hard"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "content": "soft"
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "content": "hard"
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 4,
+          "col": 2,
+          "content": ""
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "content": ""
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "content": "hard"
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "content": ""
+        },
+        {
+          "row": 5,
+          "col": 3,
+          "content": ""
+        }
+      ]
+    },
+    {
+      "bbox": [
+        365,
+        15,
+        635,
+        430
+      ],
+      "structure": {
+        "rows": 11,
+        "columns": 2,
+        "merged_cells": [
+          "R1C1:R1C2"
+        ]
+      },
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "content": "vision"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "content": "myope"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "content": "hypermetrope"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "content": "soft"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "content": "hard"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "content": "soft"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "content": "soft"
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "content": "soft"
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "content": "hard"
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 7,
+          "col": 0,
+          "content": "hard"
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 8,
+          "col": 0,
+          "content": "hard"
+        },
+        {
+          "row": 8,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 9,
+          "col": 0,
+          "content": "hard"
+        },
+        {
+          "row": 9,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 10,
+          "col": 0,
+          "content": "hard"
+        },
+        {
+          "row": 10,
+          "col": 1,
+          "content": ""
+        }
+      ]
+    },
+    {
+      "bbox": [
+        645,
+        15,
+        855,
+        395
+      ],
+      "structure": {
+        "rows": 10,
+        "columns": 2,
+        "merged_cells": [
+          "R1C1:R1C2"
+        ]
+      },
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "content": "astigmatism"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "content": "no"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "content": "yes"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "content": "soft"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "content": "soft"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "content": "soft"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "content": "soft"
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "content": "hard"
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "content": "hard"
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "content": "hard"
+        },
+        {
+          "row": 7,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "content": "hard"
+        },
+        {
+          "row": 8,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 8,
+          "col": 1,
+          "content": "hard"
+        },
+        {
+          "row": 9,
+          "col": 0,
+          "content": ""
+        },
+        {
+          "row": 9,
+          "col": 1,
+          "content": "hard"
+        }
+      ]
+    },
+    {
+      "bbox": [
+        865,
+        15,
+        1090,
+        360
+      ],
+      "structure": {
+        "rows": 9,
+        "columns": 2,
+        "merged_cells": [
+          "R1C1:R1C2"
+        ]
+      },
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "content": "tear-prod"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "content": "reduced"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "content": "normal"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "content": "soft"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "content": "soft"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "content": "soft"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "content": "hard"
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "content": "soft"
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "content": "hard"
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "content": "hard"
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 7,
+          "col": 0,
+          "content": "hard"
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "content": ""
+        },
+        {
+          "row": 8,
+          "col": 0,
+          "content": "hard"
+        },
+        {
+          "row": 8,
+          "col": 1,
+          "content": ""
+        }
+      ]
+    }
+  ]
+}
